@@ -85,6 +85,9 @@ export class UpdateLeadDto {
 
   @ApiPropertyOptional({ nullable: true })
   @IsOptional()
+  @Transform(({ value }: { value: unknown }) =>
+    value === null || value === undefined || value === '' ? null : Number(value),
+  )
   @IsInt()
   @Min(0)
   @Max(1_000_000_000)

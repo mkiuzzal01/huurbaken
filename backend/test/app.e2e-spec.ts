@@ -342,7 +342,7 @@ describe('Huurbaken API (e2e)', () => {
     expect(dashRes.body.summary.totalLeads).toBe(1);
 
     const leadsRes = await request(app.getHttpServer())
-      .get('/api/admin/leads')
+      .get('/api/admin/leads?sortBy=createdAt&sortOrder=desc&page=1&limit=10')
       .set('Authorization', `Bearer ${rotatedAccessToken}`)
       .expect(200);
     expect(leadsRes.body.items).toHaveLength(1);
