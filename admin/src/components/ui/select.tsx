@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { FORM_CONTROL_BASE } from './form-styles';
 
 const Select = React.forwardRef<
   HTMLSelectElement,
@@ -9,10 +10,7 @@ const Select = React.forwardRef<
   <div className="relative">
     <select
       ref={ref}
-      className={cn(
-        'flex h-10 w-full appearance-none rounded-md border border-brand-border bg-white px-3 py-2 pr-8 text-sm text-brand-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy disabled:cursor-not-allowed disabled:opacity-50',
-        className,
-      )}
+      className={cn(FORM_CONTROL_BASE, 'h-10 appearance-none pr-8', className)}
       {...props}
     >
       {children}

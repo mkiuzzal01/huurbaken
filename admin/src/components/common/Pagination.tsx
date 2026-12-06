@@ -16,7 +16,12 @@ export function Pagination({
   limit,
   onPageChange,
 }: PaginationProps) {
-  const start = totalItems === 0 ? 0 : (page - 1) * limit + 1;
+  if (totalItems === 0) {
+    return null;
+  }
+
+  const safeTotalPages = Math.max(1, totalPages);
+  const start = (page - 1) * limit + 1;
   const end = Math.min(page * limit, totalItems);
 
   return (
@@ -38,13 +43,13 @@ export function Pagination({
           Previous
         </Button>
         <span className="px-2 text-xs font-medium text-brand-navy">
-          Page {page} of {totalPages}
+          Page {page} of {safeTotalPages}
         </span>
         <Button
           type="button"
           variant="outline"
           size="sm"
-          disabled={page >= totalPages}
+          disabled={page >= safeTotalPages}
           onClick={() => onPageChange(page + 1)}
         >
           Next

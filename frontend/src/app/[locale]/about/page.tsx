@@ -5,15 +5,14 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { InquirySection } from '@/components/sections/InquirySection';
+import { buildPageMetadata } from '@/lib/metadata';
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'metadata' });
-  return { title: t('aboutTitle') };
+  return buildPageMetadata(params, 'aboutTitle');
 }
 
 const VALUE_KEYS = ['reliability', 'discretion', 'continuity'] as const;

@@ -22,24 +22,40 @@ export const LEAD_STATUS_LABELS: Record<LeadStatus, string> = {
   REJECTED: 'Rejected',
 };
 
+const EUR_FORMATTER = new Intl.NumberFormat('de-DE', {
+  style: 'currency',
+  currency: 'EUR',
+  maximumFractionDigits: 0,
+});
+
+const DATE_TIME_FORMATTER = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+});
+
+const DATE_SHORT_FORMATTER = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'medium',
+});
+
+/** Converts a typed enum-to-label map into sorted option entries. */
+export function getLabelOptions<TKey extends string>(
+  labels: Record<TKey, string>,
+): Array<{ value: TKey; label: string }> {
+  return (Object.keys(labels) as TKey[]).map((value) => ({
+    value,
+    label: labels[value],
+  }));
+}
+
 export function formatCurrencyEur(value: number | null | undefined): string {
   if (value === null || value === undefined) return '—';
-  return new Intl.NumberFormat('de-DE', {
-    style: 'currency',
-    currency: 'EUR',
-    maximumFractionDigits: 0,
-  }).format(value);
+  return EUR_FORMATTER.format(value);
 }
 
 export function formatDateTime(iso: string): string {
-  return new Intl.DateTimeFormat('en-GB', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(new Date(iso));
+  return DATE_TIME_FORMATTER.format(new Date(iso));
 }
 
 export function formatDateShort(iso: string): string {
-  return new Intl.DateTimeFormat('en-GB', {
-    dateStyle: 'medium',
-  }).format(new Date(iso));
+  return DATE_SHORT_FORMATTER.format(new Date(iso));
 }

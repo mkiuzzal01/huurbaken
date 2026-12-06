@@ -8,12 +8,15 @@ import {
   PhoneCall,
 } from 'lucide-react';
 import { ErrorMessage } from '@/components/common/ErrorMessage';
-import { LoadingSpinner } from '@/components/common/LoadingSpinner';
+import { PageHeader } from '@/components/common/PageHeader';
+import { PageLoader } from '@/components/common/PageLoader';
 import { LatestActivityCard } from '@/components/dashboard/LatestActivityCard';
 import { MonthlyInquiriesChart } from '@/components/dashboard/MonthlyInquiriesChart';
 import { RecentInquiriesCard } from '@/components/dashboard/RecentInquiriesCard';
 import { StatCard } from '@/components/dashboard/StatCard';
 import { StatusDistributionChart } from '@/components/dashboard/StatusDistributionChart';
+import { getErrorMessage } from '@/lib/errors';
+import { LEAD_STATUS_META } from '@/lib/status';
 import { fetchDashboardOverview } from '@/services/dashboard.service';
 
 export function DashboardPage() {
@@ -23,21 +26,13 @@ export function DashboardPage() {
   });
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-24">
-        <LoadingSpinner label="Loading dashboard metrics..." />
-      </div>
-    );
+    return <PageLoader label="Loading dashboard metrics..." />;
   }
 
   if (isError || !data) {
     return (
       <ErrorMessage
-        message={
-          error instanceof Error
-            ? error.message
-            : 'Could not load dashboard overview.'
-        }
+        message={getErrorMessage(error, 'Could not load dashboard overview.')}
       />
     );
   }
@@ -46,14 +41,10 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-heading text-2xl font-semibold text-brand-navy sm:text-3xl">
-          Acquisition Overview
-        </h1>
-        <p className="mt-1 text-sm text-brand-charcoal/75">
-          Live property inquiry statistics and pipeline activity from MongoDB.
-        </p>
-      </div>
+      <PageHeader
+        title="Acquisition Overview"
+        description="Live property inquiry statistics and pipeline activity from MongoDB."
+      />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <StatCard label="Total Leads" value={summary.totalLeads} icon={Layers} />
@@ -61,31 +52,31 @@ export function DashboardPage() {
           label="New Leads"
           value={summary.newLeads}
           icon={Inbox}
-          accentClass="bg-sky-50 text-sky-800"
+          accentClass={LEAD_STATUS_META.NEW.accentClass}
         />
         <StatCard
           label="Contacted"
           value={summary.contactedLeads}
           icon={PhoneCall}
-          accentClass="bg-amber-50 text-amber-800"
+          accentClass={LEAD_STATUS_META.CONTACTED.accentClass}
         />
         <StatCard
           label="Qualified"
           value={summary.qualifiedLeads}
           icon={ClipboardCheck}
-          accentClass="bg-emerald-50 text-emerald-800"
+          accentClass={LEAD_STATUS_META.QUALIFIED.accentClass}
         />
         <StatCard
           label="Offers Sent"
           value={summary.offersSent}
           icon={MailCheck}
-          accentClass="bg-indigo-50 text-indigo-800"
+          accentClass={LEAD_STATUS_META.OFFER_SENT.accentClass}
         />
         <StatCard
           label="Completed"
           value={summary.completedLeads}
           icon={CheckCircle2}
-          accentClass="bg-brand-green/10 text-brand-green"
+          accentClass={LEAD_STATUS_META.COMPLETED.accentClass}
         />
       </div>
 

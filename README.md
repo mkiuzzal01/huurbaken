@@ -43,7 +43,7 @@ huurbaken/
 - Full logo (dark text): [`frontend/public/brand/huurbaken-logo-dark.svg`](frontend/public/brand/huurbaken-logo-dark.svg)
 - Full logo (light text): [`frontend/public/brand/huurbaken-logo-light.svg`](frontend/public/brand/huurbaken-logo-light.svg)
 - Icon-only mark: [`frontend/public/brand/huurbaken-icon.svg`](frontend/public/brand/huurbaken-icon.svg)
-- Favicon: [`frontend/public/favicon.svg`](frontend/public/favicon.svg), [`frontend/src/app/icon.svg`](frontend/src/app/icon.svg), [`admin/public/favicon.svg`](admin/public/favicon.svg)
+- Favicon: [`frontend/public/favicon.svg`](frontend/public/favicon.svg), [`admin/public/favicon.svg`](admin/public/favicon.svg)
 
 ---
 
@@ -51,10 +51,10 @@ huurbaken/
 
 ### Public Website (`frontend/`)
 - Next.js 15 (App Router) + TypeScript
-- Tailwind CSS + shadcn/ui (`Radix Accordion`, `Radix Dialog`, `Button`, `Input`, `Label`, `Textarea`)
+- Tailwind CSS + shadcn/ui (`Radix Accordion`, `Button`, `Input`, `Label`, `Textarea`)
 - `next-intl` (Dutch `nl` default + English `en`)
 - `react-hook-form` + `zod` validation
-- `lucide-react` icons + `framer-motion` subtle scroll reveals
+- `lucide-react` icons + lightweight `IntersectionObserver` scroll reveals
 
 ### Admin Dashboard (`admin/`)
 - React 18 + Vite + TypeScript

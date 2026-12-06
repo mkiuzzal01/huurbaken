@@ -1,6 +1,7 @@
-const API_BASE_URL =
+const API_BASE_URL = (
   import.meta.env.VITE_API_URL ||
-  (import.meta.env.PROD ? '/api' : 'http://localhost:4000/api');
+  (import.meta.env.PROD ? '/api' : 'http://localhost:4000/api')
+).replace(/\/+$/, '');
 
 export class ApiError extends Error {
   constructor(
@@ -33,9 +34,16 @@ export function configureApiAuth(handlers: {
 
 async function performSingleRefresh(): Promise<string | null> {
   if (!activeRefreshPromise) {
-    activeRefreshPromise = refreshHandler().finally(() => {
-      activeRefreshPromise = null;
-    });
+    activeRefreshPromise = refreshHandler()
+      .then((token) => {
+        if (!token) {
+          onSessionExpired();
+        }
+        return token;
+      })
+      .finally(() => {
+        activeRefreshPromise = null;
+      });
   }
   return activeRefreshPromise;
 }
@@ -51,7 +59,9 @@ export async function apiRequest<TResponse>(
       ...fetchOptions,
       credentials: 'include',
       headers: {
-        'Content-Type': 'application/json',
+        ...(fetchOptions.body !== undefined
+          ? { 'Content-Type': 'application/json' }
+          : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...headers,
       },
@@ -63,8 +73,9 @@ export async function apiRequest<TResponse>(
     const newToken = await performSingleRefresh();
     if (newToken) {
       response = await execute(newToken);
-    } else {
-      onSessionExpired();
+      if (response.status === 401) {
+        onSessionExpired();
+      }
     }
   }
 

@@ -2,7 +2,6 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -11,6 +10,7 @@ import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { FormCheckbox } from '@/components/forms/FormCheckbox';
 import { FormInput } from '@/components/forms/FormInput';
 import { FormSelect } from '@/components/forms/FormSelect';
+import { FormSuccessCard } from '@/components/forms/FormSuccessCard';
 import { FormTextarea } from '@/components/forms/FormTextarea';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
@@ -95,9 +95,11 @@ export function PropertyInquiryForm() {
           .refine((val) => {
             if (!val || val.trim() === '') return true;
             const parsed = Number(val);
-            return Number.isFinite(parsed) && parsed >= 0;
+            return (
+              Number.isFinite(parsed) && parsed >= 0 && parsed <= 1_000_000_000
+            );
           }, t('validation.estimatedValueInvalid')),
-        message: z.string().max(3000).optional(),
+        message: z.string().trim().max(3000).optional(),
         privacyConsent: z
           .boolean()
           .refine((val) => val === true, t('validation.privacyRequired')),
@@ -128,30 +130,15 @@ export function PropertyInquiryForm() {
     },
   });
 
-  const propertyTypeOptions = [
-    { value: 'APARTMENT', label: t('propertyTypeOptions.APARTMENT') },
-    {
-      value: 'SINGLE_FAMILY_HOME',
-      label: t('propertyTypeOptions.SINGLE_FAMILY_HOME'),
-    },
-    {
-      value: 'MULTI_FAMILY_BUILDING',
-      label: t('propertyTypeOptions.MULTI_FAMILY_BUILDING'),
-    },
-    {
-      value: 'RESIDENTIAL_INVESTMENT',
-      label: t('propertyTypeOptions.RESIDENTIAL_INVESTMENT'),
-    },
-  ];
+  const propertyTypeOptions = PROPERTY_TYPES.map((value) => ({
+    value,
+    label: t(`propertyTypeOptions.${value}`),
+  }));
 
-  const occupancyOptions = [
-    { value: 'FULLY_RENTED', label: t('occupancyOptions.FULLY_RENTED') },
-    {
-      value: 'PARTIALLY_RENTED',
-      label: t('occupancyOptions.PARTIALLY_RENTED'),
-    },
-    { value: 'VACANT', label: t('occupancyOptions.VACANT') },
-  ];
+  const occupancyOptions = OCCUPANCY_STATUSES.map((value) => ({
+    value,
+    label: t(`occupancyOptions.${value}`),
+  }));
 
   const onSubmit = async (values: InquiryFormValues) => {
     if (inFlightRef.current) return;
@@ -165,30 +152,30 @@ export function PropertyInquiryForm() {
           : undefined;
 
       await submitPropertyLead({
-        fullName: values.fullName.trim(),
-        email: values.email.trim(),
-        phone: values.phone.trim(),
-        propertyAddress: values.propertyAddress.trim(),
-        postalCode: values.postalCode.trim(),
-        city: values.city.trim(),
+        fullName: values.fullName,
+        email: values.email,
+        phone: values.phone,
+        propertyAddress: values.propertyAddress,
+        postalCode: values.postalCode,
+        city: values.city,
         propertyType: values.propertyType as PropertyType,
         numberOfUnits: parseInt(values.numberOfUnits, 10),
         occupancyStatus: values.occupancyStatus as OccupancyStatus,
         ...(parsedEstimatedValue !== undefined
           ? { estimatedValue: parsedEstimatedValue }
           : {}),
-        ...(values.message?.trim() ? { message: values.message.trim() } : {}),
+        ...(values.message ? { message: values.message } : {}),
         privacyConsent: true,
       });
 
       setSubmitted(true);
       reset();
     } catch (error) {
-      if (error instanceof ApiError) {
-        setSubmitError(error.message);
-      } else {
-        setSubmitError(t('errorGeneric'));
-      }
+      setSubmitError(
+        error instanceof ApiError && error.message
+          ? error.message
+          : t('errorGeneric'),
+      );
     } finally {
       inFlightRef.current = false;
     }
@@ -196,29 +183,13 @@ export function PropertyInquiryForm() {
 
   if (submitted) {
     return (
-      <div
-        role="status"
-        className="rounded-lg border border-brand-green/30 bg-white p-8 text-center shadow-sm"
-      >
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-green/10 text-brand-green">
-          <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
-        </div>
-        <h3 className="mt-4 font-heading text-2xl font-semibold text-brand-navy">
-          {t('successTitle')}
-        </h3>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-brand-charcoal/85">
-          {t('successDescription')}
-        </p>
-        <div className="mt-6">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => setSubmitted(false)}
-          >
-            {t('submitAnother')}
-          </Button>
-        </div>
-      </div>
+      <FormSuccessCard
+        title={t('successTitle')}
+        description={t('successDescription')}
+        resetLabel={t('submitAnother')}
+        onReset={() => setSubmitted(false)}
+        className="shadow-sm"
+      />
     );
   }
 

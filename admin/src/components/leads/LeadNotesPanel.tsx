@@ -5,8 +5,8 @@ import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
+import { getErrorMessage, invalidateLeadQueries } from '@/lib/errors';
 import { formatDateTime } from '@/lib/formatters';
-import { ApiError } from '@/services/api-client';
 import { addLeadNote } from '@/services/leads.service';
 import { LeadNote } from '@/types/admin';
 
@@ -25,15 +25,10 @@ export function LeadNotesPanel({ leadId, notes }: LeadNotesPanelProps) {
     onSuccess: async () => {
       setContent('');
       setErrorMessage('');
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['lead', leadId] }),
-        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
-      ]);
+      await invalidateLeadQueries(queryClient, leadId);
     },
     onError: (err) => {
-      setErrorMessage(
-        err instanceof ApiError ? err.message : 'Unable to save note.',
-      );
+      setErrorMessage(getErrorMessage(err, 'Unable to save note.'));
     },
   });
 

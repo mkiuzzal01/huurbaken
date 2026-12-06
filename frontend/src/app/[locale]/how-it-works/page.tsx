@@ -4,15 +4,14 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
 import { InquirySection } from '@/components/sections/InquirySection';
 import { TrustSection } from '@/components/sections/TrustSection';
+import { buildPageMetadata } from '@/lib/metadata';
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'metadata' });
-  return { title: t('howItWorksTitle') };
+  return buildPageMetadata(params, 'howItWorksTitle');
 }
 
 export default async function HowItWorksPage({

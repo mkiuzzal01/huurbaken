@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
@@ -11,10 +11,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { OCCUPANCY_STATUS_LABELS, PROPERTY_TYPE_LABELS } from '@/lib/formatters';
-import { ApiError } from '@/services/api-client';
+import { getErrorMessage, invalidateLeadQueries } from '@/lib/errors';
+import {
+  getLabelOptions,
+  OCCUPANCY_STATUS_LABELS,
+  PROPERTY_TYPE_LABELS,
+} from '@/lib/formatters';
 import { updateLead } from '@/services/leads.service';
-import { LeadDetail, OccupancyStatus, PropertyType } from '@/types/admin';
+import { LeadDetail } from '@/types/admin';
 
 const editLeadSchema = z.object({
   fullName: z.string().trim().min(2).max(120),
@@ -31,7 +35,14 @@ const editLeadSchema = z.object({
   ]),
   numberOfUnits: z.coerce.number().int().min(1).max(5000),
   occupancyStatus: z.enum(['FULLY_RENTED', 'PARTIALLY_RENTED', 'VACANT']),
-  estimatedValue: z.string().optional(),
+  estimatedValue: z
+    .string()
+    .optional()
+    .refine((val) => {
+      if (!val || val.trim() === '') return true;
+      const parsed = Number(val);
+      return Number.isFinite(parsed) && parsed >= 0 && parsed <= 1_000_000_000;
+    }, 'Must be a valid amount between 0 and 1,000,000,000'),
   message: z.string().max(3000).optional(),
 });
 
@@ -43,6 +54,43 @@ interface LeadEditModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
+function getLeadDefaultValues(lead: LeadDetail): EditLeadFormValues {
+  return {
+    fullName: lead.fullName,
+    email: lead.email,
+    phone: lead.phone,
+    propertyAddress: lead.propertyAddress,
+    postalCode: lead.postalCode,
+    city: lead.city,
+    propertyType: lead.propertyType,
+    numberOfUnits: lead.numberOfUnits,
+    occupancyStatus: lead.occupancyStatus,
+    estimatedValue:
+      lead.estimatedValue !== null ? String(lead.estimatedValue) : '',
+    message: lead.message ?? '',
+  };
+}
+
+function ModalField({
+  htmlFor,
+  label,
+  error,
+  children,
+}: {
+  htmlFor: string;
+  label: string;
+  error?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="space-y-1">
+      <Label htmlFor={htmlFor}>{label}</Label>
+      {children}
+      {error ? <p className="text-xs text-red-700">{error}</p> : null}
+    </div>
+  );
+}
+
 export function LeadEditModal({ lead, open, onOpenChange }: LeadEditModalProps) {
   const queryClient = useQueryClient();
   const [errorMessage, setErrorMessage] = useState('');
@@ -50,24 +98,19 @@ export function LeadEditModal({ lead, open, onOpenChange }: LeadEditModalProps) 
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<EditLeadFormValues>({
     resolver: zodResolver(editLeadSchema),
-    defaultValues: {
-      fullName: lead.fullName,
-      email: lead.email,
-      phone: lead.phone,
-      propertyAddress: lead.propertyAddress,
-      postalCode: lead.postalCode,
-      city: lead.city,
-      propertyType: lead.propertyType,
-      numberOfUnits: lead.numberOfUnits,
-      occupancyStatus: lead.occupancyStatus,
-      estimatedValue:
-        lead.estimatedValue !== null ? String(lead.estimatedValue) : '',
-      message: lead.message ?? '',
-    },
+    defaultValues: getLeadDefaultValues(lead),
   });
+
+  useEffect(() => {
+    if (open) {
+      reset(getLeadDefaultValues(lead));
+      setErrorMessage('');
+    }
+  }, [lead, open, reset]);
 
   const mutation = useMutation({
     mutationFn: (values: EditLeadFormValues) => {
@@ -91,17 +134,11 @@ export function LeadEditModal({ lead, open, onOpenChange }: LeadEditModalProps) 
       });
     },
     onSuccess: async () => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['lead', lead.id] }),
-        queryClient.invalidateQueries({ queryKey: ['leads'] }),
-        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
-      ]);
+      await invalidateLeadQueries(queryClient, lead.id);
       onOpenChange(false);
     },
     onError: (err) => {
-      setErrorMessage(
-        err instanceof ApiError ? err.message : 'Unable to update lead.',
-      );
+      setErrorMessage(getErrorMessage(err, 'Unable to update lead.'));
     },
   });
 
@@ -122,72 +159,53 @@ export function LeadEditModal({ lead, open, onOpenChange }: LeadEditModalProps) 
         {errorMessage ? <ErrorMessage message={errorMessage} /> : null}
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Label htmlFor="edit-fullName">Owner Name</Label>
+          <ModalField htmlFor="edit-fullName" label="Owner Name" error={errors.fullName?.message}>
             <Input id="edit-fullName" {...register('fullName')} />
-            {errors.fullName ? (
-              <p className="text-xs text-red-700">{errors.fullName.message}</p>
-            ) : null}
-          </div>
-          <div className="space-y-1">
-            <Label htmlFor="edit-email">Email</Label>
+          </ModalField>
+          <ModalField htmlFor="edit-email" label="Email" error={errors.email?.message}>
             <Input id="edit-email" type="email" {...register('email')} />
-            {errors.email ? (
-              <p className="text-xs text-red-700">{errors.email.message}</p>
-            ) : null}
-          </div>
-          <div className="space-y-1">
-            <Label htmlFor="edit-phone">Phone</Label>
+          </ModalField>
+          <ModalField htmlFor="edit-phone" label="Phone" error={errors.phone?.message}>
             <Input id="edit-phone" {...register('phone')} />
-          </div>
-          <div className="space-y-1">
-            <Label htmlFor="edit-address">Property Address</Label>
+          </ModalField>
+          <ModalField htmlFor="edit-address" label="Property Address" error={errors.propertyAddress?.message}>
             <Input id="edit-address" {...register('propertyAddress')} />
-          </div>
-          <div className="space-y-1">
-            <Label htmlFor="edit-postalCode">Postal Code</Label>
+          </ModalField>
+          <ModalField htmlFor="edit-postalCode" label="Postal Code" error={errors.postalCode?.message}>
             <Input id="edit-postalCode" {...register('postalCode')} />
-          </div>
-          <div className="space-y-1">
-            <Label htmlFor="edit-city">City</Label>
+          </ModalField>
+          <ModalField htmlFor="edit-city" label="City" error={errors.city?.message}>
             <Input id="edit-city" {...register('city')} />
-          </div>
-          <div className="space-y-1">
-            <Label htmlFor="edit-propertyType">Property Type</Label>
+          </ModalField>
+          <ModalField htmlFor="edit-propertyType" label="Property Type" error={errors.propertyType?.message}>
             <Select id="edit-propertyType" {...register('propertyType')}>
-              {(Object.keys(PROPERTY_TYPE_LABELS) as PropertyType[]).map((key) => (
-                <option key={key} value={key}>
-                  {PROPERTY_TYPE_LABELS[key]}
+              {getLabelOptions(PROPERTY_TYPE_LABELS).map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
                 </option>
               ))}
             </Select>
-          </div>
-          <div className="space-y-1">
-            <Label htmlFor="edit-units">Units</Label>
+          </ModalField>
+          <ModalField htmlFor="edit-units" label="Units" error={errors.numberOfUnits?.message}>
             <Input id="edit-units" type="number" min={1} {...register('numberOfUnits')} />
-          </div>
-          <div className="space-y-1">
-            <Label htmlFor="edit-occupancy">Occupancy Status</Label>
+          </ModalField>
+          <ModalField htmlFor="edit-occupancy" label="Occupancy Status" error={errors.occupancyStatus?.message}>
             <Select id="edit-occupancy" {...register('occupancyStatus')}>
-              {(Object.keys(OCCUPANCY_STATUS_LABELS) as OccupancyStatus[]).map(
-                (key) => (
-                  <option key={key} value={key}>
-                    {OCCUPANCY_STATUS_LABELS[key]}
-                  </option>
-                ),
-              )}
+              {getLabelOptions(OCCUPANCY_STATUS_LABELS).map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
             </Select>
-          </div>
-          <div className="space-y-1">
-            <Label htmlFor="edit-value">Estimated Value (EUR)</Label>
+          </ModalField>
+          <ModalField htmlFor="edit-value" label="Estimated Value (EUR)" error={errors.estimatedValue?.message}>
             <Input id="edit-value" type="number" min={0} {...register('estimatedValue')} />
-          </div>
+          </ModalField>
         </div>
 
-        <div className="space-y-1">
-          <Label htmlFor="edit-message">Owner Message</Label>
+        <ModalField htmlFor="edit-message" label="Owner Message" error={errors.message?.message}>
           <Textarea id="edit-message" {...register('message')} />
-        </div>
+        </ModalField>
 
         <div className="flex justify-end gap-3 pt-2">
           <Button

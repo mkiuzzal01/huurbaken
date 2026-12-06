@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { LoadingSpinner } from '@/components/common/LoadingSpinner';
+import { PageLoader } from '@/components/common/PageLoader';
 import { useAuth } from '@/hooks/useAuth';
 
 export function ProtectedRoute() {
@@ -7,11 +7,7 @@ export function ProtectedRoute() {
   const location = useLocation();
 
   if (isInitializing) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-brand-ivory">
-        <LoadingSpinner label="Verifying session..." />
-      </div>
-    );
+    return <PageLoader fullScreen label="Verifying session..." />;
   }
 
   if (!isAuthenticated) {

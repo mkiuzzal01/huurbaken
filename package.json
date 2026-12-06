@@ -16,7 +16,7 @@
     "build:backend": "npm --prefix backend run build",
     "build:frontend": "npm --prefix frontend run build",
     "build:admin": "npm --prefix admin run build",
-    "lint": "npm --prefix frontend run typecheck && npm --prefix admin run lint",
+    "lint": "npm --prefix backend run lint && npm --prefix frontend run typecheck && npm --prefix admin run lint",
     "test": "npm --prefix backend test && npm --prefix backend run test:e2e",
     "db:push": "npm --prefix backend run prisma:push",
     "db:seed": "npm --prefix backend run prisma:seed"

@@ -64,11 +64,18 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const clientMessages = {
+    nav: messages.nav,
+    inquiryForm: messages.inquiryForm,
+    contact: {
+      form: (messages.contact as Record<string, unknown> | undefined)?.form,
+    },
+  };
 
   return (
     <html lang={locale} className={`${dmSans.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col bg-brand-ivory font-sans text-brand-charcoal">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages}>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

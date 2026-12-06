@@ -1,17 +1,14 @@
-import { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 interface EmptyStateProps {
   title: string;
   description?: string;
-  action?: ReactNode;
   className?: string;
 }
 
 export function EmptyState({
   title,
   description,
-  action,
   className,
 }: EmptyStateProps) {
   return (
@@ -27,7 +24,6 @@ export function EmptyState({
           {description}
         </p>
       ) : null}
-      {action ? <div className="mt-4">{action}</div> : null}
     </div>
   );
 }

@@ -3,15 +3,14 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { FaqSection } from '@/components/sections/FaqSection';
+import { buildPageMetadata } from '@/lib/metadata';
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'metadata' });
-  return { title: t('faqTitle') };
+  return buildPageMetadata(params, 'faqTitle');
 }
 
 export default async function FaqPage({

@@ -7,16 +7,8 @@ import {
 } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LEAD_STATUS_LABELS } from '@/lib/formatters';
-import { DashboardOverview, LeadStatus } from '@/types/admin';
-
-const STATUS_COLORS: Record<LeadStatus, string> = {
-  NEW: '#0284C7',
-  CONTACTED: '#D97706',
-  QUALIFIED: '#059669',
-  OFFER_SENT: '#4F46E5',
-  COMPLETED: '#456B58',
-  REJECTED: '#64748B',
-};
+import { CHART_TOOLTIP_STYLE, LEAD_STATUS_META } from '@/lib/status';
+import { DashboardOverview } from '@/types/admin';
 
 interface StatusDistributionChartProps {
   data: DashboardOverview['statusDistribution'];
@@ -58,18 +50,11 @@ export function StatusDistributionChart({ data }: StatusDistributionChartProps) 
                     {chartData.map((entry) => (
                       <Cell
                         key={entry.status}
-                        fill={STATUS_COLORS[entry.status]}
+                        fill={LEAD_STATUS_META[entry.status].chartColor}
                       />
                     ))}
                   </Pie>
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      border: '1px solid #E8E7E1',
-                      borderRadius: '6px',
-                      fontSize: '12px',
-                    }}
-                  />
+                  <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -83,7 +68,7 @@ export function StatusDistributionChart({ data }: StatusDistributionChartProps) 
                   <span className="flex items-center gap-2 text-brand-charcoal">
                     <span
                       className="h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: STATUS_COLORS[item.status] }}
+                      style={{ backgroundColor: LEAD_STATUS_META[item.status].chartColor }}
                     />
                     {LEAD_STATUS_LABELS[item.status]}
                   </span>

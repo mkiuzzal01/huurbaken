@@ -12,6 +12,7 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
+import { trimStringValue } from '../../../common/transforms/dto-transforms';
 
 export const LEAD_SORT_FIELDS = [
   'createdAt',
@@ -29,9 +30,7 @@ export class LeadQueryDto {
   @IsOptional()
   @IsString()
   @MaxLength(120)
-  @Transform(({ value }: { value: unknown }) =>
-    typeof value === 'string' ? value.trim() : value,
-  )
+  @Transform(trimStringValue)
   search?: string;
 
   @ApiPropertyOptional({ enum: LeadStatus })

@@ -104,15 +104,16 @@ export class AdminsService {
 
     const newHash = await this.securityService.hashPassword(dto.newPassword);
 
-    await this.prisma.admin.update({
-      where: { id: adminId },
-      data: { password: newHash },
-    });
-
-    await this.prisma.refreshToken.updateMany({
-      where: { adminId, revokedAt: null },
-      data: { revokedAt: new Date() },
-    });
+    await Promise.all([
+      this.prisma.admin.update({
+        where: { id: adminId },
+        data: { password: newHash },
+      }),
+      this.prisma.refreshToken.updateMany({
+        where: { adminId, revokedAt: null },
+        data: { revokedAt: new Date() },
+      }),
+    ]);
 
     return { message: 'Password updated successfully' };
   }
