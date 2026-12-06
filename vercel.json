@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "frontend/",
+      "framework": "nextjs"
+    },
+    "admin": {
+      "root": "admin/",
+      "framework": "vite",
+      "buildCommand": "VITE_BASE_PATH=/admin/ npm run build"
+    },
+    "backend": {
+      "root": "backend/",
+      "framework": "express",
+      "entrypoint": "api/index.ts"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": { "service": "backend", "path": "/api/$1" }
+    },
+    {
+      "source": "/admin",
+      "destination": { "service": "admin", "path": "/index.html" }
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": { "service": "admin", "path": "/$1" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "frontend", "path": "/$1" }
+    }
+  ]
+}

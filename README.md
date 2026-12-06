@@ -86,28 +86,7 @@ Copy each `.env.example` to `.env` (or `.env.local` for Next.js) before running 
 
 ## Local Development Setup
 
-### Option 1: Run All Apps From Root (`huurbaken/`)
-
-After creating `backend/.env`, `frontend/.env.local`, and `admin/.env`:
-
-```bash
-npm install
-npm run install:all
-npm run db:migrate
-npm run db:seed
-npm run dev
-```
-
-Root scripts available:
-- `npm run dev` — Starts `backend` (`:4000`), `frontend` (`:3000`), and `admin` (`:5173`) concurrently
-- `npm run dev:frontend` / `npm run dev:admin` / `npm run dev:backend` — Start a single app
-- `npm run build` — Builds `backend`, `frontend`, and `admin`
-- `npm run lint` — Runs `frontend` typecheck and `admin` ESLint
-- `npm run test` — Runs `backend` unit and E2E tests
-
-### Option 2: Run Apps Individually
-
-#### 1. Backend (`backend/`)
+### 1. Backend (`backend/`)
 
 ```bash
 cd backend
@@ -188,17 +167,36 @@ cd admin && npm run build && npm run lint
 
 ## Deployment Guide (Vercel + PostgreSQL)
 
-All three applications include Vercel configuration files (`frontend/vercel.json`, `admin/vercel.json`, `backend/vercel.json`), and `backend/Dockerfile` is also included for container deployments on Railway or Render.
+You can deploy Huurbaken on Vercel either as **one monolithic Vercel project** (using root `vercel.json` Vercel Services) or as **three independent Vercel projects** (`frontend/vercel.json`, `admin/vercel.json`, `backend/vercel.json`). `backend/Dockerfile` is also included for container deployments on Railway or Render.
 
-1. **PostgreSQL:** Provision a managed PostgreSQL database on **Neon** or **Supabase**, then run migrations and seed once against it:
+### Option A: Single Monolithic Vercel Project (Root `vercel.json`)
+
+Uses Vercel Services in [`vercel.json`](vercel.json) to serve everything under one domain (e.g. `https://huurbaken.vercel.app`):
+- `/` → `frontend` (Next.js)
+- `/admin` → `admin` (React + Vite built with `VITE_BASE_PATH=/admin/`)
+- `/api/*` → `backend` (NestJS serverless adapter `backend/api/index.ts`)
+
+1. Provision PostgreSQL (Neon or Supabase) and run migrations + seed once:
    ```bash
    cd backend
    DATABASE_URL="<production-postgres-url>" npx prisma migrate deploy
    DATABASE_URL="<production-postgres-url>" npx prisma db seed
    ```
-2. **Backend (`backend/`):** Create a Vercel project (or Railway/Render service) with Root Directory `backend`:
-   - Configure `NODE_ENV=production`, `DATABASE_URL`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `CORS_ORIGINS=https://huurbaken.vercel.app,https://huurbaken-admin.vercel.app`, `COOKIE_SECURE=true`, `COOKIE_SAME_SITE=none`.
-3. **Public Website (`frontend/`):** Create a Vercel project with Root Directory `frontend` (`frontend/vercel.json`):
-   - Set `NEXT_PUBLIC_API_URL=https://huurbaken-api.vercel.app/api` and `NEXT_PUBLIC_SITE_URL=https://huurbaken.vercel.app`.
-4. **Admin Dashboard (`admin/`):** Create a Vercel project with Root Directory `admin` (`admin/vercel.json` handles React Router SPA rewrites):
-   - Set `VITE_API_URL=https://huurbaken-api.vercel.app/api`.
+2. Import the **root** repository in Vercel (`Root Directory`: `.`) and set Environment Variables:
+   - `NODE_ENV=production`
+   - `DATABASE_URL=<production-postgres-url>`
+   - `JWT_ACCESS_SECRET=<strong-random-secret>`
+   - `JWT_REFRESH_SECRET=<strong-random-secret>`
+   - `CORS_ORIGINS=https://<your-domain>.vercel.app`
+   - `COOKIE_SECURE=true`
+   - `COOKIE_SAME_SITE=lax`
+   - `NEXT_PUBLIC_API_URL=/api`
+   - `NEXT_PUBLIC_SITE_URL=https://<your-domain>.vercel.app`
+   - `VITE_API_URL=/api`
+
+### Option B: Three Independent Vercel Projects
+
+1. **PostgreSQL:** Run `npx prisma migrate deploy` and `npx prisma db seed` against your Neon/Supabase `DATABASE_URL`.
+2. **Backend (`backend/`):** Vercel Root Directory `backend`, `NODE_ENV=production`, `DATABASE_URL`, JWT secrets, `CORS_ORIGINS=https://huurbaken.vercel.app,https://huurbaken-admin.vercel.app`, `COOKIE_SECURE=true`, `COOKIE_SAME_SITE=none`.
+3. **Public Website (`frontend/`):** Vercel Root Directory `frontend`, `NEXT_PUBLIC_API_URL=https://huurbaken-api.vercel.app/api`, `NEXT_PUBLIC_SITE_URL=https://huurbaken.vercel.app`.
+4. **Admin Dashboard (`admin/`):** Vercel Root Directory `admin`, `VITE_API_URL=https://huurbaken-api.vercel.app/api`.
