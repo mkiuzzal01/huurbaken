@@ -1,0 +1,325 @@
+{
+  "metadata": {
+    "siteTitle": "Huurbaken | Directe aankoop van verhuurde woningen",
+    "siteDescription": "Huurbaken koopt verhuurde woningen en woongebouwen rechtstreeks aan van eigenaren. Persoonlijk advies en een transparant aankoopproces.",
+    "aboutTitle": "Over Huurbaken | Directe woningacquisitie",
+    "howItWorksTitle": "Werkwijze | Hoe werkt een verkoop aan Huurbaken",
+    "faqTitle": "Veelgestelde vragen | Huurbaken",
+    "contactTitle": "Contact | Huurbaken",
+    "privacyTitle": "Privacybeleid | Huurbaken",
+    "impressumTitle": "Impressum | Huurbaken"
+  },
+  "common": {
+    "brandName": "Huurbaken",
+    "skipToContent": "Ga naar inhoud",
+    "demoNotice": "Fictieve demonstratiewebsite — gegevens zijn uitsluitend bedoeld als voorbeeld.",
+    "requiredField": "Verplicht veld",
+    "learnMore": "Meer informatie",
+    "backToHome": "Terug naar de startpagina"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "Over ons",
+    "howItWorks": "Werkwijze",
+    "faq": "Veelgestelde vragen",
+    "contact": "Contact",
+    "sellProperty": "Verkoop uw woning",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten",
+    "languageLabel": "Taal"
+  },
+  "hero": {
+    "eyebrow": "Directe acquisitie van verhuurd vastgoed",
+    "headline": "Uw verhuurde woning. Een duidelijke verkoop.",
+    "supporting": "Wij kopen verhuurde woningen en meergezinswoningen rechtstreeks aan van eigenaren. Persoonlijk advies, transparante communicatie en een proces dat aansluit bij uw situatie.",
+    "primaryCta": "Verkoop uw woning",
+    "secondaryCta": "Bekijk hoe het werkt",
+    "imageAlt": "Klassiek Duits appartementengebouw aan een rustige woonstraat",
+    "captionTitle": "Directe aankoop zonder tussenkomst",
+    "captionText": "Bestaande huurovereenkomsten blijven ongewijzigd gerespecteerd."
+  },
+  "trust": {
+    "eyebrow": "Waarom eigenaren kiezen voor Huurbaken",
+    "title": "Een betrouwbaar aankoopproces met respect voor mens en vastgoed",
+    "items": {
+      "direct": {
+        "title": "Directe aankoop van woningen",
+        "description": "Wij treden op als directe koper, zonder bemiddelingsketens of openbare verkooptrajecten."
+      },
+      "tenancy": {
+        "title": "Bestaande huurcontracten gerespecteerd",
+        "description": "Lopende huurovereenkomsten worden volledig overgenomen met oog voor de bewoners."
+      },
+      "consultation": {
+        "title": "Persoonlijk en discreet advies",
+        "description": "Een vast aanspreekpunt begeleidt uw aanvraag vertrouwelijk en zonder verplichtingen."
+      },
+      "transparent": {
+        "title": "Transparant en gestructureerd proces",
+        "description": "Duidelijke stappen, heldere afspraken en volledige duidelijkheid over de waardering."
+      }
+    }
+  },
+  "about": {
+    "eyebrow": "Over Huurbaken",
+    "title": "Gespecialiseerd in langdurig bezit van verhuurde woonruimte",
+    "paragraph1": "Huurbaken richt zich op de directe aankoop van verhuurde appartementen, eengezinswoningen en meergezinswoningen in stedelijke en regionale woonmarkten in Duitsland.",
+    "paragraph2": "Voor particuliere eigenaren en families betekent de verkoop van een verhuurde woning vaak veel vragen rondom huurders, onderhoud en timing. Wij bieden een rustig en overzichtelijk alternatief voor een langdurig verkooptraject.",
+    "paragraph3": "Onze aanpak is gebaseerd op zorgvuldige beoordeling, duidelijke voorwaarden en een respectvolle overdracht waarbij zowel de belangen van de verkoper als de continuïteit voor huurders centraal staan.",
+    "cta": "Meer over onze aanpak",
+    "imageAlt": "Architectonische entree en binnenhof van een Europees woongebouw",
+    "valuesTitle": "Onze kernwaarden",
+    "values": {
+      "reliability": {
+        "title": "Betrouwbaarheid",
+        "description": "Afspraken die worden nagekomen en een zorgvuldige financiële voorbereiding bij iedere aankoop."
+      },
+      "discretion": {
+        "title": "Discretie",
+        "description": "Geen openbare bezichtigingen of advertenties; uw gegevens en objectinformatie blijven vertrouwelijk."
+      },
+      "continuity": {
+        "title": "Continuïteit voor huurders",
+        "description": "Wij nemen woningen over met instandhouding van de bestaande huurrechten en woonzekerheid."
+      }
+    }
+  },
+  "howItWorks": {
+    "eyebrow": "Werkwijze",
+    "title": "In vier heldere stappen naar een doordachte verkoop",
+    "description": "Van het eerste overzicht tot de notariële overdracht blijft het proces overzichtelijk en vrijblijvend.",
+    "steps": {
+      "step1": {
+        "number": "01",
+        "title": "Vertel ons over uw woning",
+        "description": "Deel de basisgegevens van uw woning of woongebouw via het aanvraagformulier of telefonisch."
+      },
+      "step2": {
+        "number": "02",
+        "title": "Wij beoordelen uw gegevens",
+        "description": "Ons acquisitieteam bekijkt de locatie, verhuursituatie en staat van het object zorgvuldig."
+      },
+      "step3": {
+        "number": "03",
+        "title": "Bespreek een mogelijke aankoop",
+        "description": "In een persoonlijk gesprek lichten wij onze bevindingen toe en bespreken wij een passend voorstel."
+      },
+      "step4": {
+        "number": "04",
+        "title": "Afronding volgens afspraak",
+        "description": "Bent u akkoord met de voorwaarden, dan verzorgen wij samen met de notaris een zorgvuldige overdracht."
+      }
+    },
+    "cta": "Vraag een eerste beoordeling aan"
+  },
+  "propertyTypes": {
+    "eyebrow": "Aankoopprofiel",
+    "title": "Welke soorten woningen wij aankopen",
+    "description": "Wij beoordelen zowel losse verhuurde woningen als volledige woongebouwen.",
+    "items": {
+      "apartment": {
+        "title": "Appartementen",
+        "description": "Verhuurde etagewoningen en losse appartementen in goed onderhouden wooncomplexen.",
+        "imageAlt": "Licht interieur van een modern verhuurd appartement"
+      },
+      "singleFamily": {
+        "title": "Eengezinswoningen",
+        "description": "Verhuurde vrijstaande woningen, hoekwoningen en twee-onder-een-kapwoningen.",
+        "imageAlt": "Verzorgde eengezinswoning in een rustige Europese woonwijk"
+      },
+      "multiFamily": {
+        "title": "Meergezinswoningen",
+        "description": "Woongebouwen met meerdere verhuurde wooneenheden en een stabiele huurdersstructuur.",
+        "imageAlt": "Duits meergezinswoongebouw met symmetrische gevel en balkons"
+      },
+      "investment": {
+        "title": "Residentieel beleggingsvastgoed",
+        "description": "Grotere woonobjecten en kleinere portefeuilles van particuliere of zakelijke eigenaren.",
+        "imageAlt": "Hoekgebouw met traditionele baksteenarchitectuur in een stedelijk woongebied"
+      }
+    }
+  },
+  "inquiryForm": {
+    "eyebrow": "Vrijblijvende aanvraag",
+    "title": "Woninggegevens doorgeven",
+    "description": "Vul de gegevens van uw woning in. Wij nemen doorgaans binnen twee werkdagen persoonlijk contact met u op voor een vrijblijvende eerste bespreking.",
+    "asideTitle": "Wat u mag verwachten",
+    "asidePoints": [
+      "Volledig vrijblijvende en kosteloze eerste beoordeling",
+      "Geen makelaarsprovisie of publicatie op woningsites",
+      "Vertrouwelijke verwerking van alle documenten",
+      "Direct contact met een vast aanspreekpunt"
+    ],
+    "fields": {
+      "fullName": "Volledige naam",
+      "fullNamePlaceholder": "Bijv. Jan van der Berg",
+      "email": "E-mailadres",
+      "emailPlaceholder": "naam@voorbeeld.nl",
+      "phone": "Telefoonnummer",
+      "phonePlaceholder": "+49 30 5550199",
+      "propertyAddress": "Adres van de woning",
+      "propertyAddressPlaceholder": "Straatnaam en huisnummer",
+      "postalCode": "Postcode",
+      "postalCodePlaceholder": "10117",
+      "city": "Plaats / Stad",
+      "cityPlaceholder": "Berlijn",
+      "propertyType": "Type woning",
+      "propertyTypePlaceholder": "Selecteer woningtype",
+      "numberOfUnits": "Aantal verhuurde eenheden",
+      "occupancyStatus": "Verhuurstatus",
+      "occupancyStatusPlaceholder": "Selecteer verhuurstatus",
+      "estimatedValue": "Geschatte woningwaarde in EUR (optioneel)",
+      "estimatedValuePlaceholder": "Bijv. 650000",
+      "message": "Aanvullende informatie (optioneel)",
+      "messagePlaceholder": "Vermeld eventuele bijzonderheden over het gebouw, bouwjaar, huurcontracten of uw voorkeurstijdstip voor contact.",
+      "privacyConsentPrefix": "Ik ga akkoord met de verwerking van mijn gegevens conform het ",
+      "privacyConsentLink": "privacybeleid",
+      "privacyConsentSuffix": "."
+    },
+    "propertyTypeOptions": {
+      "APARTMENT": "Appartement",
+      "SINGLE_FAMILY_HOME": "Eengezinswoning",
+      "MULTI_FAMILY_BUILDING": "Meergezinswoning",
+      "RESIDENTIAL_INVESTMENT": "Residentieel beleggingsvastgoed"
+    },
+    "occupancyOptions": {
+      "FULLY_RENTED": "Volledig verhuurd",
+      "PARTIALLY_RENTED": "Gedeeltelijk verhuurd",
+      "VACANT": "Momenteel leegstaand"
+    },
+    "submit": "Aanvraag verzenden",
+    "submitting": "Aanvraag wordt verzonden...",
+    "successTitle": "Uw woningaanvraag is ontvangen",
+    "successDescription": "Hartelijk dank voor uw bericht. Wij hebben uw gegevens veilig opgeslagen en nemen binnen twee werkdagen persoonlijk contact met u op.",
+    "submitAnother": "Nog een aanvraag indienen",
+    "errorGeneric": "Er is iets misgegaan bij het verzenden. Controleer uw gegevens en probeer het opnieuw.",
+    "validation": {
+      "fullNameMin": "Vul uw volledige naam in (minimaal 2 tekens).",
+      "emailInvalid": "Vul een geldig e-mailadres in.",
+      "phoneMin": "Vul een geldig telefoonnummer in (minimaal 6 tekens).",
+      "addressMin": "Vul het adres van de woning in.",
+      "postalCodeMin": "Vul een geldige postcode in.",
+      "cityMin": "Vul de plaatsnaam in.",
+      "propertyTypeRequired": "Selecteer een woningtype.",
+      "unitsMin": "Het aantal eenheden moet minimaal 1 zijn.",
+      "occupancyRequired": "Selecteer de huidige verhuurstatus.",
+      "estimatedValueInvalid": "Voer een geldig bedrag in (0 of hoger).",
+      "privacyRequired": "U dient akkoord te gaan met het privacybeleid."
+    }
+  },
+  "faq": {
+    "eyebrow": "Veelgestelde vragen",
+    "title": "Duidelijke antwoorden op veelvoorkomende vragen",
+    "description": "Heeft u andere vragen over de verkoop van uw verhuurde woning? Neem gerust contact met ons op.",
+    "items": {
+      "q1": {
+        "question": "Kan ik mijn woning verkopen terwijl er huurders in wonen?",
+        "answer": "Ja. Huurbaken is juist gespecialiseerd in de aankoop van verhuurde woningen en woongebouwen. Bestaande huurovereenkomsten worden volledig overgenomen en gerespecteerd, zodat uw huurders gewoon in de woning kunnen blijven wonen."
+      },
+      "q2": {
+        "question": "Hoe verloopt het aankoopproces?",
+        "answer": "U deelt eerst de basisgegevens via ons formulier of per telefoon. Daarna beoordelen wij de informatie en plannen wij een persoonlijk gesprek. Bij wederzijdse interesse ontvangt u een transparant aankoopvoorstel en regelen wij na akkoord de overdracht via de notaris."
+      },
+      "q3": {
+        "question": "Is een eerste beoordeling kosteloos en vrijblijvend?",
+        "answer": "Ja. De eerste beoordeling van uw woning en het verkennende gesprek zijn volledig kosteloos en zonder enige verplichting om te verkopen."
+      },
+      "q4": {
+        "question": "Welke gegevens heeft u in het begin nodig?",
+        "answer": "In eerste instantie volstaan het adres, het type woning, het aantal eenheden en de huidige verhuurstatus. Eventuele huurcontracten of aanvullende documenten bespreken wij pas in een later stadium wanneer u verder wilt."
+      },
+      "q5": {
+        "question": "Hoe wordt er omgegaan met mijn persoonsgegevens?",
+        "answer": "Uw gegevens worden vertrouwelijk behandeld, uitsluitend gebruikt voor het beoordelen van uw aanvraag en nooit zonder grondslag gedeeld met derden. Meer informatie vindt u in ons privacybeleid."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Persoonlijk contact opnemen",
+    "description": "Wilt u eerst een algemene vraag stellen of een afspraak maken voor een oriënterend gesprek? Stuur ons een bericht.",
+    "detailsTitle": "Contactgegevens (Demonstratie)",
+    "detailsNote": "Let op: onderstaande contactgegevens zijn uitsluitend bedoeld als fictieve demonstratiegegevens voor Huurbaken.",
+    "emailLabel": "E-mail",
+    "phoneLabel": "Telefoon",
+    "addressLabel": "Kantooradres (Demo)",
+    "ctaTitle": "Liever direct uw woning aanmelden?",
+    "ctaDescription": "Gebruik ons woningformulier voor een gerichte eerste beoordeling.",
+    "ctaButton": "Naar woningformulier",
+    "form": {
+      "name": "Naam",
+      "namePlaceholder": "Uw volledige naam",
+      "email": "E-mailadres",
+      "emailPlaceholder": "naam@voorbeeld.nl",
+      "subject": "Onderwerp",
+      "subjectPlaceholder": "Waarover wilt u contact opnemen?",
+      "message": "Bericht",
+      "messagePlaceholder": "Schrijf hier uw vraag of opmerking...",
+      "submit": "Bericht versturen",
+      "submitting": "Bericht wordt verzonden...",
+      "successTitle": "Bericht verzonden",
+      "successDescription": "Bedankt voor uw bericht. Wij nemen zo spoedig mogelijk contact met u op.",
+      "sendAnother": "Nog een bericht sturen",
+      "errorGeneric": "Het bericht kon niet worden verzonden. Probeer het later opnieuw.",
+      "validation": {
+        "nameMin": "Vul uw naam in (minimaal 2 tekens).",
+        "emailInvalid": "Vul een geldig e-mailadres in.",
+        "subjectMin": "Vul een onderwerp in (minimaal 3 tekens).",
+        "messageMin": "Uw bericht moet minimaal 10 tekens bevatten."
+      }
+    }
+  },
+  "footer": {
+    "description": "Huurbaken is een fictieve Duitse vastgoedonderneming gespecialiseerd in de directe, zorgvuldige aankoop van verhuurde woningen en meergezinswoningen.",
+    "navigationTitle": "Navigatie",
+    "legalTitle": "Juridisch",
+    "contactTitle": "Contact (Demo)",
+    "privacy": "Privacybeleid",
+    "impressum": "Impressum",
+    "copyright": "Huurbaken. Alle getoonde bedrijfsgegevens zijn fictief en uitsluitend bedoeld ter demonstratie."
+  },
+  "legal": {
+    "privacy": {
+      "eyebrow": "Juridische informatie",
+      "title": "Privacybeleid",
+      "intro": "Dit privacybeleid beschrijft hoe Huurbaken (een fictief demonstratieplatform) persoonsgegevens verwerkt die via het woningaanvraagformulier en het contactformulier worden ingediend.",
+      "sections": [
+        {
+          "heading": "1. Verwerkingsverantwoordelijke (Demonstratie)",
+          "body": "Verantwoordelijk voor de gegevensverwerking binnen dit demonstratieplatform is Huurbaken Wohnimmobilien GmbH (Fictional Demo), Friedrichstraße 114A, 10117 Berlijn, Duitsland, bereikbaar via info@huurbaken-demo.de."
+        },
+        {
+          "heading": "2. Doel van de gegevensverwerking",
+          "body": "Persoons- en objectgegevens die u via onze formulieren verstrekt, worden uitsluitend verwerkt voor het beoordelen van mogelijke woningaankopen en het beantwoorden van uw contactaanvraag."
+        },
+        {
+          "heading": "3. Bewaartermijn en beveiliging",
+          "body": "Wij bewaren uw gegevens niet langer dan noodzakelijk voor de behandeling van uw aanvraag en passen passende technische en organisatorische beveiligingsmaatregelen toe."
+        },
+        {
+          "heading": "4. Uw rechten",
+          "body": "U heeft het recht om inzage, correctie of verwijdering van uw opgeslagen gegevens aan te vragen via het vermelde demonstratie-e-mailadres."
+        }
+      ]
+    },
+    "impressum": {
+      "eyebrow": "Wettelijke vermelding",
+      "title": "Impressum",
+      "intro": "Onderstaande gegevens dienen ter demonstratie van een Duitse bedrijfsvermelding (Impressum). Huurbaken is een fictieve onderneming zonder commerciële exploitatie.",
+      "sections": [
+        {
+          "heading": "Ondernemingsgegevens (Fictief)",
+          "body": "Huurbaken Wohnimmobilien GmbH (Fictional Demo) — Friedrichstraße 114A, 10117 Berlin, Duitsland."
+        },
+        {
+          "heading": "Contact",
+          "body": "Telefoon: +49 (0) 30 5550 1400 | E-mail: info@huurbaken-demo.de"
+        },
+        {
+          "heading": "Demonstratieverklaring",
+          "body": "Deze website is ontwikkeld als professioneel demonstratieproject voor directe aankoop van verhuurde woonruimte. Er kunnen geen rechten aan de getoonde bedrijfsgegevens worden ontleend."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "metadata": {
+    "siteTitle": "Huurbaken | Direct Acquisition of Rented Residential Properties",
+    "siteDescription": "Huurbaken purchases rented residential properties and apartment buildings directly from owners. Personal advice and a transparent acquisition process.",
+    "aboutTitle": "About Us | Huurbaken",
+    "howItWorksTitle": "How It Works | Huurbaken",
+    "faqTitle": "Frequently Asked Questions | Huurbaken",
+    "contactTitle": "Contact | Huurbaken",
+    "privacyTitle": "Privacy Policy | Huurbaken",
+    "impressumTitle": "Impressum | Huurbaken"
+  },
+  "common": {
+    "brandName": "Huurbaken",
+    "skipToContent": "Skip to content",
+    "demoNotice": "Fictional demonstration website — all company details are for demonstration purposes only.",
+    "requiredField": "Required field",
+    "learnMore": "Learn more",
+    "backToHome": "Return to homepage"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "howItWorks": "How It Works",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "sellProperty": "Sell Your Property",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "languageLabel": "Language"
+  },
+  "hero": {
+    "eyebrow": "Direct Residential Real Estate Acquisition",
+    "headline": "Your rented property. A straightforward sale.",
+    "supporting": "We purchase rented residential properties directly from owners. Personal advice, transparent communication, and a process designed around your situation.",
+    "primaryCta": "Sell Your Property",
+    "secondaryCta": "See How It Works",
+    "imageAlt": "Classic German residential apartment building facade on a quiet tree-lined street",
+    "captionTitle": "Direct purchase without intermediaries",
+    "captionText": "Existing tenancy agreements remain fully respected."
+  },
+  "trust": {
+    "eyebrow": "Why Owners Work With Huurbaken",
+    "title": "A dependable acquisition process built on clarity and respect",
+    "items": {
+      "direct": {
+        "title": "Direct property acquisition",
+        "description": "We act as a direct buyer, avoiding brokerage chains or public market listings."
+      },
+      "tenancy": {
+        "title": "Existing tenancy arrangements respected",
+        "description": "Current lease agreements continue uninterrupted with care for your tenants."
+      },
+      "consultation": {
+        "title": "Personal consultation",
+        "description": "A dedicated point of contact guides your inquiry confidentially and without obligation."
+      },
+      "transparent": {
+        "title": "Transparent process",
+        "description": "Clear steps, straightforward communication, and full clarity on how we evaluate properties."
+      }
+    }
+  },
+  "about": {
+    "eyebrow": "About Huurbaken",
+    "title": "Focused on long-term stewardship of rented residential buildings",
+    "paragraph1": "Huurbaken focuses on the direct acquisition of rented apartments, single-family homes, and multi-family residential buildings across established German residential markets.",
+    "paragraph2": "For private owners and families, selling a tenanted property often involves questions around lease continuity, maintenance, and scheduling. We provide a calm, structured alternative to a lengthy brokerage process.",
+    "paragraph3": "Our approach relies on careful review, clear terms, and a respectful handover that protects both the owner's planning certainty and the residents' living situation.",
+    "cta": "Read more about our approach",
+    "imageAlt": "Architectural limestone entrance and quiet courtyard of a European residential building",
+    "valuesTitle": "Our Guiding Principles",
+    "values": {
+      "reliability": {
+        "title": "Reliability",
+        "description": "Commitments that hold and thorough financial preparation behind every acquisition."
+      },
+      "discretion": {
+        "title": "Discretion",
+        "description": "No public property listings or disruptive group viewings; your inquiry stays confidential."
+      },
+      "continuity": {
+        "title": "Tenant Continuity",
+        "description": "Properties are acquired with existing residential lease rights kept intact."
+      }
+    }
+  },
+  "howItWorks": {
+    "eyebrow": "How It Works",
+    "title": "Four clear steps toward a considered sale",
+    "description": "From initial property details to notarized transfer, the process remains straightforward and non-binding.",
+    "steps": {
+      "step1": {
+        "number": "01",
+        "title": "Tell us about your property",
+        "description": "Share the key facts about your apartment, home, or residential building via our form or by phone."
+      },
+      "step2": {
+        "number": "02",
+        "title": "We review your information",
+        "description": "Our acquisition team carefully evaluates the location, tenancy structure, and property profile."
+      },
+      "step3": {
+        "number": "03",
+        "title": "Discuss a potential purchase",
+        "description": "In a personal conversation, we walk through our assessment and discuss an indicative purchase offer."
+      },
+      "step4": {
+        "number": "04",
+        "title": "Proceed with the agreed sale",
+        "description": "Once terms are agreed, we coordinate a smooth and properly documented closing with the notary."
+      }
+    },
+    "cta": "Request an initial assessment"
+  },
+  "propertyTypes": {
+    "eyebrow": "Acquisition Profile",
+    "title": "Property types we acquire",
+    "description": "We evaluate individual tenanted residences as well as multi-unit residential buildings.",
+    "items": {
+      "apartment": {
+        "title": "Apartments",
+        "description": "Rented condominium units and individual apartments in established residential buildings.",
+        "imageAlt": "Bright interior of a modern rented European apartment"
+      },
+      "singleFamily": {
+        "title": "Single-family homes",
+        "description": "Tenanted detached, semi-detached, and terraced homes in residential neighborhoods.",
+        "imageAlt": "Well-maintained German single-family residential home"
+      },
+      "multiFamily": {
+        "title": "Multi-family buildings",
+        "description": "Residential buildings comprising multiple rented apartments with steady tenancy.",
+        "imageAlt": "Four-story German multi-family residential building"
+      },
+      "investment": {
+        "title": "Residential investment properties",
+        "description": "Larger residential assets and smaller portfolios from private or institutional owners.",
+        "imageAlt": "European residential corner investment building with classic masonry"
+      }
+    }
+  },
+  "inquiryForm": {
+    "eyebrow": "Non-Binding Property Inquiry",
+    "title": "Submit your property details",
+    "description": "Provide the key information about your property below. A member of our team will contact you personally within two business days.",
+    "asideTitle": "What you can expect",
+    "asidePoints": [
+      "Free, non-binding initial property assessment",
+      "No brokerage commission or public listing required",
+      "Confidential handling of all submitted details",
+      "Direct communication with one dedicated advisor"
+    ],
+    "fields": {
+      "fullName": "Full name",
+      "fullNamePlaceholder": "e.g. Jan van der Berg",
+      "email": "Email address",
+      "emailPlaceholder": "name@example.com",
+      "phone": "Phone number",
+      "phonePlaceholder": "+49 30 5550199",
+      "propertyAddress": "Property address",
+      "propertyAddressPlaceholder": "Street and house number",
+      "postalCode": "Postal code",
+      "postalCodePlaceholder": "10117",
+      "city": "City",
+      "cityPlaceholder": "Berlin",
+      "propertyType": "Property type",
+      "propertyTypePlaceholder": "Select property type",
+      "numberOfUnits": "Number of units",
+      "occupancyStatus": "Occupancy status",
+      "occupancyStatusPlaceholder": "Select occupancy status",
+      "estimatedValue": "Estimated property value in EUR (optional)",
+      "estimatedValuePlaceholder": "e.g. 650000",
+      "message": "Additional information (optional)",
+      "messagePlaceholder": "Share any relevant notes regarding building condition, tenancy history, or preferred call times.",
+      "privacyConsentPrefix": "I consent to the processing of my personal data in accordance with the ",
+      "privacyConsentLink": "Privacy Policy",
+      "privacyConsentSuffix": "."
+    },
+    "propertyTypeOptions": {
+      "APARTMENT": "Apartment",
+      "SINGLE_FAMILY_HOME": "Single-family home",
+      "MULTI_FAMILY_BUILDING": "Multi-family building",
+      "RESIDENTIAL_INVESTMENT": "Residential investment property"
+    },
+    "occupancyOptions": {
+      "FULLY_RENTED": "Fully rented",
+      "PARTIALLY_RENTED": "Partially rented",
+      "VACANT": "Currently vacant"
+    },
+    "submit": "Submit Inquiry",
+    "submitting": "Submitting inquiry...",
+    "successTitle": "Your property inquiry has been received",
+    "successDescription": "Thank you for contacting Huurbaken. We have securely recorded your property details and will follow up personally within two business days.",
+    "submitAnother": "Submit another inquiry",
+    "errorGeneric": "We could not submit your inquiry. Please check your details and try again.",
+    "validation": {
+      "fullNameMin": "Please enter your full name (at least 2 characters).",
+      "emailInvalid": "Please enter a valid email address.",
+      "phoneMin": "Please enter a valid phone number (at least 6 characters).",
+      "addressMin": "Please enter the property street address.",
+      "postalCodeMin": "Please enter a valid postal code.",
+      "cityMin": "Please enter the city.",
+      "propertyTypeRequired": "Please select a property type.",
+      "unitsMin": "Number of units must be at least 1.",
+      "occupancyRequired": "Please select the current occupancy status.",
+      "estimatedValueInvalid": "Please enter a valid non-negative amount.",
+      "privacyRequired": "You must agree to the privacy policy."
+    }
+  },
+  "faq": {
+    "eyebrow": "Frequently Asked Questions",
+    "title": "Clear answers for property owners",
+    "description": "If you have further questions about selling a rented property, please contact us directly.",
+    "items": {
+      "q1": {
+        "question": "Can I sell my property while tenants are living there?",
+        "answer": "Yes. Huurbaken specializes in acquiring tenanted residential properties and apartment buildings. Existing tenancy agreements remain fully valid and respected, allowing tenants to stay in their homes."
+      },
+      "q2": {
+        "question": "How does the purchasing process work?",
+        "answer": "You begin by sharing your property details via our form or by phone. We review the information, schedule a personal discussion, present an indicative offer if there is mutual fit, and coordinate a notarized closing."
+      },
+      "q3": {
+        "question": "Is an initial assessment free?",
+        "answer": "Yes. Our initial property review and consultation are completely free of charge and carry no obligation to proceed."
+      },
+      "q4": {
+        "question": "What information do you need?",
+        "answer": "Initially, we only need the property address, property type, number of units, and current occupancy status. Detailed tenancy schedules or building records are only requested later if you choose to move forward."
+      },
+      "q5": {
+        "question": "How will my personal information be handled?",
+        "answer": "All submitted personal and property information is treated confidentially, used solely to evaluate your inquiry, and never shared with third parties without basis. Please review our Privacy Policy for full details."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Speak with our acquisition team",
+    "description": "Have a general question or prefer to arrange an introductory conversation first? Send us a message below.",
+    "detailsTitle": "Contact Information (Demonstration)",
+    "detailsNote": "Note: The contact details listed below are fictional demonstration details for the Huurbaken platform.",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "addressLabel": "Office Address (Demo)",
+    "ctaTitle": "Ready to submit your property details?",
+    "ctaDescription": "Use our property inquiry form for a focused initial review.",
+    "ctaButton": "Go to Property Inquiry Form",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your full name",
+      "email": "Email address",
+      "emailPlaceholder": "name@example.com",
+      "subject": "Subject",
+      "subjectPlaceholder": "How can we assist you?",
+      "message": "Message",
+      "messagePlaceholder": "Write your question or inquiry here...",
+      "submit": "Send Message",
+      "submitting": "Sending message...",
+      "successTitle": "Message sent",
+      "successDescription": "Thank you for reaching out. We will respond as soon as possible.",
+      "sendAnother": "Send another message",
+      "errorGeneric": "Your message could not be sent. Please try again shortly.",
+      "validation": {
+        "nameMin": "Please enter your name (at least 2 characters).",
+        "emailInvalid": "Please enter a valid email address.",
+        "subjectMin": "Please enter a subject (at least 3 characters).",
+        "messageMin": "Your message must be at least 10 characters."
+      }
+    }
+  },
+  "footer": {
+    "description": "Huurbaken is a fictional German real estate company specializing in the direct, careful acquisition of rented residential properties and apartment buildings.",
+    "navigationTitle": "Navigation",
+    "legalTitle": "Legal",
+    "contactTitle": "Contact (Demo)",
+    "privacy": "Privacy Policy",
+    "impressum": "Impressum",
+    "copyright": "Huurbaken. All company information displayed is fictional and provided for demonstration purposes."
+  },
+  "legal": {
+    "privacy": {
+      "eyebrow": "Legal Information",
+      "title": "Privacy Policy",
+      "intro": "This Privacy Policy explains how Huurbaken (a fictional demonstration platform) processes personal data submitted through the property inquiry and contact forms.",
+      "sections": [
+        {
+          "heading": "1. Data Controller (Demonstration)",
+          "body": "The entity responsible for data processing on this demonstration website is Huurbaken Wohnimmobilien GmbH (Fictional Demo), Friedrichstraße 114A, 10117 Berlin, Germany, reachable at info@huurbaken-demo.de."
+        },
+        {
+          "heading": "2. Purpose of Processing",
+          "body": "Personal and property details submitted via our forms are processed solely to evaluate potential property acquisitions and respond to your inquiries."
+        },
+        {
+          "heading": "3. Retention and Security",
+          "body": "We retain inquiry records only as long as necessary for communication and review, protected by appropriate technical and organizational safeguards."
+        },
+        {
+          "heading": "4. Your Rights",
+          "body": "You may request access to, correction of, or deletion of your submitted inquiry data via the demonstration contact email provided above."
+        }
+      ]
+    },
+    "impressum": {
+      "eyebrow": "Corporate Notice",
+      "title": "Impressum",
+      "intro": "The following details demonstrate a standard German corporate notice (Impressum). Huurbaken is a fictional company created for demonstration purposes.",
+      "sections": [
+        {
+          "heading": "Company Details (Fictional)",
+          "body": "Huurbaken Wohnimmobilien GmbH (Fictional Demo) — Friedrichstraße 114A, 10117 Berlin, Germany."
+        },
+        {
+          "heading": "Contact",
+          "body": "Phone: +49 (0) 30 5550 1400 | Email: info@huurbaken-demo.de"
+        },
+        {
+          "heading": "Demonstration Disclaimer",
+          "body": "This website is a professional full-stack demonstration project for direct residential real estate acquisition. No commercial legal claims arise from the fictional details shown."
+        }
+      ]
+    }
+  }
+}
