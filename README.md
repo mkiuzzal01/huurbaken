@@ -86,7 +86,28 @@ Copy each `.env.example` to `.env` (or `.env.local` for Next.js) before running 
 
 ## Local Development Setup
 
-### 1. Backend (`backend/`)
+### Option 1: Run All Apps From Root (`huurbaken/`)
+
+After creating `backend/.env`, `frontend/.env.local`, and `admin/.env`:
+
+```bash
+npm install
+npm run install:all
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+
+Root scripts available:
+- `npm run dev` — Starts `backend` (`:4000`), `frontend` (`:3000`), and `admin` (`:5173`) concurrently
+- `npm run dev:frontend` / `npm run dev:admin` / `npm run dev:backend` — Start a single app
+- `npm run build` — Builds `backend`, `frontend`, and `admin`
+- `npm run lint` — Runs `frontend` typecheck and `admin` ESLint
+- `npm run test` — Runs `backend` unit and E2E tests
+
+### Option 2: Run Apps Individually
+
+#### 1. Backend (`backend/`)
 
 ```bash
 cd backend
