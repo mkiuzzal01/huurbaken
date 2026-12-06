@@ -13,25 +13,22 @@
     "backend": {
       "root": "backend/",
       "framework": "express",
+      "buildCommand": "npm run vercel-build",
       "entrypoint": "api/index.ts"
     }
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": { "service": "backend", "path": "/api/$1" }
+      "source": "/admin(/|$)(.*)",
+      "destination": { "service": "admin" }
     },
     {
-      "source": "/admin",
-      "destination": { "service": "admin", "path": "/index.html" }
-    },
-    {
-      "source": "/admin/(.*)",
-      "destination": { "service": "admin", "path": "/$1" }
+      "source": "/api(/|$)(.*)",
+      "destination": { "service": "backend" }
     },
     {
       "source": "/(.*)",
-      "destination": { "service": "frontend", "path": "/$1" }
+      "destination": { "service": "frontend" }
     }
   ]
 }
