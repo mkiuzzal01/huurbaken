@@ -6,6 +6,7 @@ import {
   HttpStatus,
   Logger,
 } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { Request, Response } from 'express';
 
 interface ErrorBody {
@@ -41,6 +42,13 @@ export class AllExceptionsFilter implements ExceptionFilter {
         message = (resObj.message as string | string[]) ?? exception.message;
         error = (resObj.error as string) ?? exception.name;
       }
+    } else if (exception instanceof Prisma.PrismaClientInitializationError) {
+      statusCode = HttpStatus.SERVICE_UNAVAILABLE;
+      error = 'Service Unavailable';
+      message = 'Database connection is unavailable';
+      this.logger.error(
+        `Database initialization error on ${request.method} ${request.url}: ${exception.message}`,
+      );
     } else if (exception instanceof Error) {
       this.logger.error(
         `Unhandled error on ${request.method} ${request.url}: ${exception.message}`,

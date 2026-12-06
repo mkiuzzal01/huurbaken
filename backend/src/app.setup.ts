@@ -6,6 +6,9 @@ import helmet from 'helmet';
 import { AllExceptionsFilter } from './common/filters/http-exception.filter';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
 
+const SWAGGER_CDN_BASE =
+  'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.34.1';
+
 /**
  * Applies shared HTTP middleware, CORS, validation, exception filters, and Swagger setup
  * for both long-running Node servers and serverless adapters.
@@ -15,7 +18,19 @@ export function configureApp(app: INestApplication): ConfigService {
 
   app.setGlobalPrefix('api');
 
-  app.use(helmet());
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          scriptSrc: ["'self'", "'unsafe-inline'", SWAGGER_CDN_BASE],
+          styleSrc: ["'self'", "'unsafe-inline'", SWAGGER_CDN_BASE],
+          imgSrc: ["'self'", 'data:', SWAGGER_CDN_BASE],
+          connectSrc: ["'self'"],
+        },
+      },
+    }),
+  );
   app.use(cookieParser());
 
   const corsOrigins = configService.get<string[]>('corsOrigins') ?? [
@@ -61,7 +76,20 @@ export function configureApp(app: INestApplication): ConfigService {
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, document);
+  const isServerless = process.env.VERCEL === '1';
+
+  SwaggerModule.setup('api/docs', app, document, {
+    customSiteTitle: 'Huurbaken API Documentation',
+    ...(isServerless
+      ? {
+          customCssUrl: `${SWAGGER_CDN_BASE}/swagger-ui.css`,
+          customJs: [
+            `${SWAGGER_CDN_BASE}/swagger-ui-bundle.js`,
+            `${SWAGGER_CDN_BASE}/swagger-ui-standalone-preset.js`,
+          ],
+        }
+      : {}),
+  });
 
   return configService;
 }
