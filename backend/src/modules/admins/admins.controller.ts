@@ -7,7 +7,7 @@ import {
 } from '@nestjs/swagger';
 import { CurrentAdmin } from '../../common/decorators/current-admin.decorator';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
-import { AuthenticatedAdmin } from '../../common/types/auth.types';
+import type { AuthenticatedAdmin } from '../../common/types/auth.types';
 import { AdminProfileResponse, AdminsService } from './admins.service';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';

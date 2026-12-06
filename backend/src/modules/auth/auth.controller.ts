@@ -20,7 +20,7 @@ import { Throttle } from '@nestjs/throttler';
 import { CookieOptions, Request, Response } from 'express';
 import { CurrentAdmin } from '../../common/decorators/current-admin.decorator';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
-import { AuthenticatedAdmin } from '../../common/types/auth.types';
+import type { AuthenticatedAdmin } from '../../common/types/auth.types';
 import { AdminProfileResponse, AdminsService } from '../admins/admins.service';
 import { REFRESH_TOKEN_COOKIE_NAME } from './auth.constants';
 import { AuthService } from './auth.service';

@@ -18,7 +18,7 @@ import {
 import { CurrentAdmin } from '../../common/decorators/current-admin.decorator';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { ParseObjectIdPipe } from '../../common/pipes/parse-object-id.pipe';
-import { AuthenticatedAdmin } from '../../common/types/auth.types';
+import type { AuthenticatedAdmin } from '../../common/types/auth.types';
 import { CreateLeadNoteDto } from './dto/create-lead-note.dto';
 import { LeadQueryDto } from './dto/lead-query.dto';
 import { UpdateLeadStatusDto } from './dto/update-lead-status.dto';

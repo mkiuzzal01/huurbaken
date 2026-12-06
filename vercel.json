@@ -2,16 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "frontend": {
-      "root": "frontend/",
+      "root": "frontend",
       "framework": "nextjs"
     },
     "admin": {
-      "root": "admin/",
+      "root": "admin",
       "framework": "vite",
       "buildCommand": "VITE_BASE_PATH=/admin/ npm run build"
     },
     "backend": {
-      "root": "backend/",
+      "root": "backend",
       "framework": "nestjs",
       "buildCommand": "npm run vercel-build",
       "entrypoint": "src/main.ts"
