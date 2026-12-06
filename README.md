@@ -12,7 +12,7 @@ Huurbaken is a full-stack web platform for a fictional German real estate acquis
 huurbaken/
 ├── frontend/   # Public Website (Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, next-intl)
 ├── admin/      # Internal Admin Portal (React, Vite, TypeScript, Tailwind CSS, TanStack Query, Recharts)
-├── backend/    # REST API (NestJS, TypeScript, Prisma ORM, PostgreSQL, JWT + Refresh Token Rotation)
+├── backend/    # REST API (NestJS, TypeScript, Prisma ORM, MongoDB, JWT + Refresh Token Rotation)
 ├── README.md
 └── .gitignore
 ```

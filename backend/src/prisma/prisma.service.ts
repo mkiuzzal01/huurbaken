@@ -8,17 +8,17 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
   async onModuleInit(): Promise<void> {
     try {
       await this.$connect();
-      this.logger.log('Connected to PostgreSQL via Prisma');
+      this.logger.log('Connected to MongoDB via Prisma');
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       this.logger.warn(
-        `Initial PostgreSQL connection deferred (will retry on query): ${message}`,
+        `Initial MongoDB connection deferred (will retry on query): ${message}`,
       );
     }
   }
 
   async onModuleDestroy(): Promise<void> {
     await this.$disconnect();
-    this.logger.log('Disconnected from PostgreSQL');
+    this.logger.log('Disconnected from MongoDB');
   }
 }

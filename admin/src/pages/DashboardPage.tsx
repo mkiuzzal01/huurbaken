@@ -51,7 +51,7 @@ export function DashboardPage() {
           Acquisition Overview
         </h1>
         <p className="mt-1 text-sm text-brand-charcoal/75">
-          Live property inquiry statistics and pipeline activity from PostgreSQL.
+          Live property inquiry statistics and pipeline activity from MongoDB.
         </p>
       </div>
 
