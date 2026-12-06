@@ -48,3 +48,6 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 *.tsbuildinfo
+
+.vercel
+.env*
