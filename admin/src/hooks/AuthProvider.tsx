@@ -1,8 +1,6 @@
 import {
-  createContext,
   ReactNode,
   useCallback,
-  useContext,
   useEffect,
   useRef,
   useState,
@@ -15,19 +13,7 @@ import {
   refreshAdminSession,
 } from '@/services/auth.service';
 import { AdminUser } from '@/types/admin';
-
-interface AuthContextValue {
-  admin: AdminUser | null;
-  isAuthenticated: boolean;
-  isInitializing: boolean;
-  sessionNotice: string;
-  clearSessionNotice: () => void;
-  login: (credentials: { email: string; password: string }) => Promise<void>;
-  logout: () => Promise<void>;
-  setAdminUser: (user: AdminUser) => void;
-}
-
-const AuthContext = createContext<AuthContextValue | null>(null);
+import { AuthContext } from './auth-context';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [admin, setAdmin] = useState<AdminUser | null>(null);
@@ -139,12 +125,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth(): AuthContextValue {
-  const ctx = useContext(AuthContext);
-  if (!ctx) {
-    throw new Error('useAuth must be used inside AuthProvider');
-  }
-  return ctx;
 }
