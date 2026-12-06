@@ -254,6 +254,12 @@ describe('Huurbaken API (e2e)', () => {
     await app.close();
   });
 
+  it('GET /api returns service metadata', async () => {
+    const res = await request(app.getHttpServer()).get('/api').expect(200);
+    expect(res.body.status).toBe('running');
+    expect(res.body.health).toBe('/api/health');
+  });
+
   it('GET /api/health returns connected status', async () => {
     const res = await request(app.getHttpServer()).get('/api/health').expect(200);
     expect(res.body.status).toBe('ok');
