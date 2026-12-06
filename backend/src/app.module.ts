@@ -7,7 +7,10 @@ import { envValidationSchema } from './config/env.validation';
 import { CommonModule } from './common/common.module';
 import { AdminsModule } from './modules/admins/admins.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { ContactModule } from './modules/contact/contact.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { HealthModule } from './modules/health/health.module';
+import { LeadsModule } from './modules/leads/leads.module';
 import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
@@ -29,6 +32,9 @@ import { PrismaModule } from './prisma/prisma.module';
     HealthModule,
     AuthModule,
     AdminsModule,
+    LeadsModule,
+    DashboardModule,
+    ContactModule,
   ],
   providers: [
     {
