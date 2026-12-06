@@ -17,6 +17,7 @@ import {
 } from '@nestjs/swagger';
 import { CurrentAdmin } from '../../common/decorators/current-admin.decorator';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { ParseObjectIdPipe } from '../../common/pipes/parse-object-id.pipe';
 import { AuthenticatedAdmin } from '../../common/types/auth.types';
 import { CreateLeadNoteDto } from './dto/create-lead-note.dto';
 import { LeadQueryDto } from './dto/lead-query.dto';
@@ -42,7 +43,7 @@ export class LeadsAdminController {
   @ApiOperation({ summary: 'Get detailed property lead, notes, and activity history' })
   @ApiResponse({ status: 200, description: 'Lead details' })
   @ApiResponse({ status: 404, description: 'Lead not found' })
-  async findOne(@Param('id') id: string) {
+  async findOne(@Param('id', ParseObjectIdPipe) id: string) {
     return this.leadsService.findOne(id);
   }
 
@@ -50,7 +51,7 @@ export class LeadsAdminController {
   @ApiOperation({ summary: 'Update property lead fields' })
   @ApiResponse({ status: 200, description: 'Lead updated' })
   async update(
-    @Param('id') id: string,
+    @Param('id', ParseObjectIdPipe) id: string,
     @CurrentAdmin() admin: AuthenticatedAdmin,
     @Body() dto: UpdateLeadDto,
   ) {
@@ -61,7 +62,7 @@ export class LeadsAdminController {
   @ApiOperation({ summary: 'Update property lead status and log activity' })
   @ApiResponse({ status: 200, description: 'Lead status updated' })
   async updateStatus(
-    @Param('id') id: string,
+    @Param('id', ParseObjectIdPipe) id: string,
     @CurrentAdmin() admin: AuthenticatedAdmin,
     @Body() dto: UpdateLeadStatusDto,
   ) {
@@ -71,7 +72,7 @@ export class LeadsAdminController {
   @Delete(':id')
   @ApiOperation({ summary: 'Delete a property lead' })
   @ApiResponse({ status: 200, description: 'Lead deleted' })
-  async remove(@Param('id') id: string) {
+  async remove(@Param('id', ParseObjectIdPipe) id: string) {
     return this.leadsService.deleteLead(id);
   }
 
@@ -79,7 +80,7 @@ export class LeadsAdminController {
   @ApiOperation({ summary: 'Add an internal note to a property lead' })
   @ApiResponse({ status: 201, description: 'Internal note added' })
   async addNote(
-    @Param('id') id: string,
+    @Param('id', ParseObjectIdPipe) id: string,
     @CurrentAdmin() admin: AuthenticatedAdmin,
     @Body() dto: CreateLeadNoteDto,
   ) {

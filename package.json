@@ -15,7 +15,7 @@
     "build:admin": "npm --prefix admin run build",
     "lint": "npm --prefix frontend run typecheck && npm --prefix admin run lint",
     "test": "npm --prefix backend test && npm --prefix backend run test:e2e",
-    "db:migrate": "npm --prefix backend run prisma:migrate:deploy",
+    "db:push": "npm --prefix backend run prisma:push",
     "db:seed": "npm --prefix backend run prisma:seed"
   },
   "devDependencies": {

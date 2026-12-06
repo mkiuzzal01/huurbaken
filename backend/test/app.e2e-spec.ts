@@ -8,7 +8,7 @@ import { SecurityService } from '../src/common/services/security.service';
 import { PrismaService } from '../src/prisma/prisma.service';
 
 process.env.NODE_ENV = 'test';
-process.env.DATABASE_URL = 'postgresql://postgres:postgres@localhost:5432/huurbaken_test';
+process.env.DATABASE_URL = 'mongodb://localhost:27017/huurbaken_test';
 process.env.JWT_ACCESS_SECRET = 'e2e-test-access-secret-key-123456';
 process.env.JWT_REFRESH_SECRET = 'e2e-test-refresh-secret-key-123456';
 
@@ -46,7 +46,7 @@ describe('Huurbaken API (e2e)', () => {
   }> = [];
 
   const adminRecord = {
-    id: 'admin-e2e-1',
+    id: '507f1f77bcf86cd799439001',
     name: 'Huurbaken Admin',
     email: 'admin@huurbaken-demo.de',
     createdAt: new Date(),
@@ -54,7 +54,7 @@ describe('Huurbaken API (e2e)', () => {
   };
 
   const prismaMock = {
-    $queryRaw: jest.fn().mockResolvedValue([{ '?column?': 1 }]),
+    $runCommandRaw: jest.fn().mockResolvedValue({ ok: 1 }),
     $transaction: jest.fn(async (arg: unknown) => {
       if (Array.isArray(arg)) {
         return Promise.all(arg);
@@ -151,8 +151,9 @@ describe('Huurbaken API (e2e)', () => {
     },
     lead: {
       create: jest.fn(async ({ data }: { data: Record<string, unknown> }) => {
+        const hexSuffix = String(storedLeads.length + 1).padStart(24, '0');
         const lead = {
-          id: `lead-${storedLeads.length + 1}`,
+          id: hexSuffix,
           fullName: String(data.fullName),
           email: String(data.email),
           phone: String(data.phone),

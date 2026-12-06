@@ -3,9 +3,9 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { HealthController } from './health.controller';
 
 describe('HealthController', () => {
-  it('returns ok when database query succeeds', async () => {
+  it('returns ok when database ping succeeds', async () => {
     const prismaMock = {
-      $queryRaw: jest.fn().mockResolvedValue([{ '?column?': 1 }]),
+      $runCommandRaw: jest.fn().mockResolvedValue({ ok: 1 }),
     } as unknown as PrismaService;
 
     const controller = new HealthController(prismaMock);
@@ -16,9 +16,9 @@ describe('HealthController', () => {
     expect(typeof result.timestamp).toBe('string');
   });
 
-  it('throws ServiceUnavailableException when database query fails', async () => {
+  it('throws ServiceUnavailableException when database ping fails', async () => {
     const prismaMock = {
-      $queryRaw: jest.fn().mockRejectedValue(new Error('Connection refused')),
+      $runCommandRaw: jest.fn().mockRejectedValue(new Error('Connection refused')),
     } as unknown as PrismaService;
 
     const controller = new HealthController(prismaMock);

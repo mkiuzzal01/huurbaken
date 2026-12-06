@@ -10,7 +10,7 @@ export class HealthController {
 
   @Get()
   @SkipThrottle()
-  @ApiOperation({ summary: 'Check API and PostgreSQL database health' })
+  @ApiOperation({ summary: 'Check API and MongoDB database health' })
   @ApiResponse({ status: 200, description: 'Service and database are healthy' })
   @ApiResponse({ status: 503, description: 'Database connection unavailable' })
   async check(): Promise<{
@@ -19,7 +19,7 @@ export class HealthController {
     timestamp: string;
   }> {
     try {
-      await this.prisma.$queryRaw`SELECT 1`;
+      await this.prisma.$runCommandRaw({ ping: 1 });
       return {
         status: 'ok',
         database: 'connected',

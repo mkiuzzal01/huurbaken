@@ -113,19 +113,18 @@ export class AuthService {
 
     const nextTokens = await this.buildTokenPair(storedToken.admin);
 
-    await this.prisma.$transaction([
-      this.prisma.refreshToken.update({
-        where: { id: storedToken.id },
-        data: { revokedAt: new Date() },
-      }),
-      this.prisma.refreshToken.create({
-        data: {
-          adminId: storedToken.admin.id,
-          tokenHash: this.securityService.hashToken(nextTokens.refreshToken),
-          expiresAt: nextTokens.refreshExpiresAt,
-        },
-      }),
-    ]);
+    await this.prisma.refreshToken.update({
+      where: { id: storedToken.id },
+      data: { revokedAt: new Date() },
+    });
+
+    await this.prisma.refreshToken.create({
+      data: {
+        adminId: storedToken.admin.id,
+        tokenHash: this.securityService.hashToken(nextTokens.refreshToken),
+        expiresAt: nextTokens.refreshExpiresAt,
+      },
+    });
 
     return nextTokens;
   }

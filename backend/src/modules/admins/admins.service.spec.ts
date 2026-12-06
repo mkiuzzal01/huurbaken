@@ -60,6 +60,7 @@ describe('AdminsService', () => {
     });
 
     expect(result.message).toBe('Password updated successfully');
-    expect(prisma.$transaction).toHaveBeenCalledTimes(1);
+    expect(prisma.admin.update).toHaveBeenCalledTimes(1);
+    expect(prisma.refreshToken.updateMany).toHaveBeenCalledTimes(1);
   });
 });

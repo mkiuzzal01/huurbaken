@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
@@ -38,7 +38,7 @@ enum LeadActivityType {
 }
 
 model Admin {
-  id            String         @id @default(cuid())
+  id            String         @id @default(auto()) @map("_id") @db.ObjectId
   name          String
   email         String         @unique
   password      String
@@ -52,7 +52,7 @@ model Admin {
 }
 
 model Lead {
-  id              String          @id @default(cuid())
+  id              String          @id @default(auto()) @map("_id") @db.ObjectId
   fullName        String
   email           String
   phone           String
@@ -80,9 +80,9 @@ model Lead {
 }
 
 model LeadNote {
-  id        String   @id @default(cuid())
-  leadId    String
-  adminId   String
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  leadId    String   @db.ObjectId
+  adminId   String   @db.ObjectId
   content   String
   createdAt DateTime @default(now())
 
@@ -94,9 +94,9 @@ model LeadNote {
 }
 
 model LeadActivity {
-  id        String           @id @default(cuid())
-  leadId    String
-  adminId   String?
+  id        String           @id @default(auto()) @map("_id") @db.ObjectId
+  leadId    String           @db.ObjectId
+  adminId   String?          @db.ObjectId
   type      LeadActivityType
   summary   String
   createdAt DateTime         @default(now())
@@ -109,7 +109,7 @@ model LeadActivity {
 }
 
 model ContactMessage {
-  id        String   @id @default(cuid())
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
   name      String
   email     String
   subject   String
@@ -121,8 +121,8 @@ model ContactMessage {
 }
 
 model RefreshToken {
-  id        String    @id @default(cuid())
-  adminId   String
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  adminId   String    @db.ObjectId
   tokenHash String    @unique
   expiresAt DateTime
   revokedAt DateTime?

@@ -41,10 +41,11 @@ describe('LeadsService', () => {
   it('creates a public lead with NEW status', async () => {
     const createdAt = new Date();
     prisma.lead.create.mockResolvedValue({
-      id: 'lead-1',
+      id: '507f1f77bcf86cd799439011',
       status: LeadStatus.NEW,
       createdAt,
     });
+    prisma.leadActivity.create.mockResolvedValue({ id: '507f1f77bcf86cd799439022' });
 
     const result = await service.createPublicLead({
       fullName: 'Test Owner',
@@ -61,13 +62,15 @@ describe('LeadsService', () => {
       privacyConsent: true,
     });
 
-    expect(result.id).toBe('lead-1');
+    expect(result.id).toBe('507f1f77bcf86cd799439011');
     expect(result.status).toBe(LeadStatus.NEW);
     expect(prisma.lead.create).toHaveBeenCalledTimes(1);
+    expect(prisma.leadActivity.create).toHaveBeenCalledTimes(1);
   });
 
   it('returns paginated leads with metadata', async () => {
-    prisma.$transaction.mockResolvedValue([[{ id: 'lead-1' }], 15]);
+    prisma.lead.findMany.mockResolvedValue([{ id: '507f1f77bcf86cd799439011' }]);
+    prisma.lead.count.mockResolvedValue(15);
 
     const result = await service.findAll({
       page: 2,
@@ -88,24 +91,32 @@ describe('LeadsService', () => {
   it('throws NotFoundException when lead does not exist', async () => {
     prisma.lead.findUnique.mockResolvedValue(null);
 
-    await expect(service.findOne('missing-id')).rejects.toThrow(NotFoundException);
+    await expect(service.findOne('507f1f77bcf86cd799439099')).rejects.toThrow(
+      NotFoundException,
+    );
   });
 
   it('updates lead status and logs status change activity', async () => {
     prisma.lead.findUnique.mockResolvedValue({
-      id: 'lead-1',
+      id: '507f1f77bcf86cd799439011',
       status: LeadStatus.NEW,
     });
-    prisma.$transaction.mockResolvedValue([
-      { id: 'lead-1', status: LeadStatus.QUALIFIED },
-      { id: 'act-1' },
-    ]);
-
-    const updated = await service.updateStatus('lead-1', 'admin-1', {
+    prisma.lead.update.mockResolvedValue({
+      id: '507f1f77bcf86cd799439011',
       status: LeadStatus.QUALIFIED,
     });
+    prisma.leadActivity.create.mockResolvedValue({ id: '507f1f77bcf86cd799439022' });
+
+    const updated = await service.updateStatus(
+      '507f1f77bcf86cd799439011',
+      '507f1f77bcf86cd799439001',
+      {
+        status: LeadStatus.QUALIFIED,
+      },
+    );
 
     expect(updated.status).toBe(LeadStatus.QUALIFIED);
-    expect(prisma.$transaction).toHaveBeenCalledTimes(1);
+    expect(prisma.lead.update).toHaveBeenCalledTimes(1);
+    expect(prisma.leadActivity.create).toHaveBeenCalledTimes(1);
   });
 });

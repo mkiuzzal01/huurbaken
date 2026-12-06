@@ -51,17 +51,19 @@ export class LeadsService {
         message: dto.message || null,
         privacyConsent: dto.privacyConsent,
         status: LeadStatus.NEW,
-        activities: {
-          create: {
-            type: LeadActivityType.CREATED,
-            summary: 'Property inquiry submitted via website',
-          },
-        },
       },
       select: {
         id: true,
         status: true,
         createdAt: true,
+      },
+    });
+
+    await this.prisma.leadActivity.create({
+      data: {
+        leadId: lead.id,
+        type: LeadActivityType.CREATED,
+        summary: 'Property inquiry submitted via website',
       },
     });
 
@@ -110,7 +112,7 @@ export class LeadsService {
       [query.sortBy]: query.sortOrder,
     };
 
-    const [items, total] = await this.prisma.$transaction([
+    const [items, total] = await Promise.all([
       this.prisma.lead.findMany({
         where,
         orderBy,
@@ -168,7 +170,7 @@ export class LeadsService {
 
     await this.ensureLeadExists(id);
 
-    const [updated] = await this.prisma.$transaction([
+    const [updated] = await Promise.all([
       this.prisma.lead.update({
         where: { id },
         data: dto,
@@ -204,7 +206,7 @@ export class LeadsService {
       return this.prisma.lead.findUniqueOrThrow({ where: { id } });
     }
 
-    const [updated] = await this.prisma.$transaction([
+    const [updated] = await Promise.all([
       this.prisma.lead.update({
         where: { id },
         data: { status: dto.status },
@@ -224,6 +226,10 @@ export class LeadsService {
 
   async deleteLead(id: string): Promise<{ id: string; deleted: boolean }> {
     await this.ensureLeadExists(id);
+    await Promise.all([
+      this.prisma.leadNote.deleteMany({ where: { leadId: id } }),
+      this.prisma.leadActivity.deleteMany({ where: { leadId: id } }),
+    ]);
     await this.prisma.lead.delete({ where: { id } });
     return { id, deleted: true };
   }
@@ -231,7 +237,7 @@ export class LeadsService {
   async addNote(id: string, adminId: string, dto: CreateLeadNoteDto) {
     await this.ensureLeadExists(id);
 
-    const [note] = await this.prisma.$transaction([
+    const [note] = await Promise.all([
       this.prisma.leadNote.create({
         data: {
           leadId: id,

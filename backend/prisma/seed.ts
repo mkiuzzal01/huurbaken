@@ -16,15 +16,23 @@ async function seedAdmin(): Promise<string> {
 
   const passwordHash = await bcrypt.hash(rawPassword, 12);
 
-  const admin = await prisma.admin.upsert({
+  const existingAdmin = await prisma.admin.findUnique({
     where: { email },
-    update: { name },
-    create: {
-      name,
-      email,
-      password: passwordHash,
-    },
+    select: { id: true },
   });
+
+  const admin = existingAdmin
+    ? await prisma.admin.update({
+        where: { id: existingAdmin.id },
+        data: { name },
+      })
+    : await prisma.admin.create({
+        data: {
+          name,
+          email,
+          password: passwordHash,
+        },
+      });
 
   console.log(`Seeded admin account: ${admin.email}`);
   return admin.id;
@@ -164,15 +172,15 @@ async function seedSampleLeads(adminId: string): Promise<void> {
         privacyConsent: item.privacyConsent,
         createdAt: item.createdAt,
         updatedAt: item.createdAt,
-        activities: {
-          create: [
-            {
-              type: LeadActivityType.CREATED,
-              summary: 'Property inquiry submitted',
-              createdAt: item.createdAt,
-            },
-          ],
-        },
+      },
+    });
+
+    await prisma.leadActivity.create({
+      data: {
+        leadId: lead.id,
+        type: LeadActivityType.CREATED,
+        summary: 'Property inquiry submitted',
+        createdAt: item.createdAt,
       },
     });
 

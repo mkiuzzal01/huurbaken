@@ -124,7 +124,8 @@ describe('AuthService', () => {
 
     const rotated = await service.refresh(initial.refreshToken);
     expect(rotated.refreshToken).not.toBe(initial.refreshToken);
-    expect(prisma.$transaction).toHaveBeenCalledTimes(1);
+    expect(prisma.refreshToken.update).toHaveBeenCalledTimes(1);
+    expect(prisma.refreshToken.create).toHaveBeenCalledTimes(2);
   });
 
   it('revokes all tokens on refresh token reuse detection', async () => {
