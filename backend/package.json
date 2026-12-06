@@ -4,6 +4,7 @@
   "description": "Huurbaken Real Estate Acquisition Platform - NestJS REST API",
   "private": true,
   "license": "UNLICENSED",
+  "main": "dist/main.js",
   "scripts": {
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",

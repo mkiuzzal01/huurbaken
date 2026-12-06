@@ -190,7 +190,7 @@ cd admin && npm run build && npm run lint
 
 ## Deployment Guide (Vercel + MongoDB Atlas)
 
-You can deploy Huurbaken on Vercel either as **one monolithic Vercel project** (using root `vercel.json` Vercel Services) or as **three independent Vercel projects** (`frontend/vercel.json`, `admin/vercel.json`). `backend/Dockerfile` is also included for container deployments on Railway or Render.
+You can deploy Huurbaken on Vercel either as **one monolithic Vercel project** (using root `vercel.json` Vercel Services) or as **three independent Vercel projects** (`frontend/vercel.json`, `admin/vercel.json`, `backend/vercel.json`). `backend/Dockerfile` is also included for container deployments on Railway or Render.
 
 ### Option A: Single Monolithic Vercel Project (Root `vercel.json`)
 
