@@ -7,6 +7,17 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  async rewrites() {
+    return [
+      { source: '/', destination: '/nl' },
+      { source: '/about', destination: '/nl/about' },
+      { source: '/how-it-works', destination: '/nl/how-it-works' },
+      { source: '/faq', destination: '/nl/faq' },
+      { source: '/contact', destination: '/nl/contact' },
+      { source: '/privacy-policy', destination: '/nl/privacy-policy' },
+      { source: '/impressum', destination: '/nl/impressum' },
+    ];
+  },
 };
 
-export default withNextIntl;
+export default withNextIntl(nextConfig);
