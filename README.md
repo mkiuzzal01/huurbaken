@@ -165,9 +165,19 @@ cd admin && npm run build && npm run lint
 
 ---
 
-## Deployment Guide
+## Deployment Guide (Vercel + PostgreSQL)
 
-- **PostgreSQL:** Provision a managed PostgreSQL database on **Neon** or **Supabase** and copy the connection string to `DATABASE_URL`.
-- **Backend (`backend/`):** Deploy on **Railway** or **Render** using `backend/Dockerfile` (runs `npx prisma migrate deploy && node dist/main`). Configure `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `CORS_ORIGINS`, `COOKIE_SECURE=true`, and `COOKIE_SAME_SITE=none` for cross-origin HTTPS cookies, then run `npx prisma db seed` once.
-- **Public Website (`frontend/`):** Deploy on **Vercel** with root directory `frontend` and `NEXT_PUBLIC_API_URL=https://<your-api-domain>/api`.
-- **Admin Dashboard (`admin/`):** Deploy on **Vercel** with root directory `admin` (uses `admin/vercel.json` SPA rewrite) and `VITE_API_URL=https://<your-api-domain>/api`.
+All three applications include Vercel configuration files (`frontend/vercel.json`, `admin/vercel.json`, `backend/vercel.json`), and `backend/Dockerfile` is also included for container deployments on Railway or Render.
+
+1. **PostgreSQL:** Provision a managed PostgreSQL database on **Neon** or **Supabase**, then run migrations and seed once against it:
+   ```bash
+   cd backend
+   DATABASE_URL="<production-postgres-url>" npx prisma migrate deploy
+   DATABASE_URL="<production-postgres-url>" npx prisma db seed
+   ```
+2. **Backend (`backend/`):** Create a Vercel project (or Railway/Render service) with Root Directory `backend`:
+   - Configure `NODE_ENV=production`, `DATABASE_URL`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `CORS_ORIGINS=https://huurbaken.vercel.app,https://huurbaken-admin.vercel.app`, `COOKIE_SECURE=true`, `COOKIE_SAME_SITE=none`.
+3. **Public Website (`frontend/`):** Create a Vercel project with Root Directory `frontend` (`frontend/vercel.json`):
+   - Set `NEXT_PUBLIC_API_URL=https://huurbaken-api.vercel.app/api` and `NEXT_PUBLIC_SITE_URL=https://huurbaken.vercel.app`.
+4. **Admin Dashboard (`admin/`):** Create a Vercel project with Root Directory `admin` (`admin/vercel.json` handles React Router SPA rewrites):
+   - Set `VITE_API_URL=https://huurbaken-api.vercel.app/api`.
