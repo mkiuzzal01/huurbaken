@@ -42,12 +42,13 @@ export class AllExceptionsFilter implements ExceptionFilter {
         message = (resObj.message as string | string[]) ?? exception.message;
         error = (resObj.error as string) ?? exception.name;
       }
-    } else if (exception instanceof Prisma.PrismaClientInitializationError) {
+    } else if (this.isDatabaseUnavailableError(exception)) {
       statusCode = HttpStatus.SERVICE_UNAVAILABLE;
       error = 'Service Unavailable';
       message = 'Database connection is unavailable';
+      const detail = exception instanceof Error ? exception.message : String(exception);
       this.logger.error(
-        `Database initialization error on ${request.method} ${request.url}: ${exception.message}`,
+        `Database error on ${request.method} ${request.url}: ${detail}`,
       );
     } else if (exception instanceof Error) {
       this.logger.error(
@@ -67,5 +68,23 @@ export class AllExceptionsFilter implements ExceptionFilter {
     };
 
     response.status(statusCode).json(body);
+  }
+
+  private isDatabaseUnavailableError(exception: unknown): boolean {
+    if (exception instanceof Prisma.PrismaClientInitializationError) {
+      return true;
+    }
+    if (
+      exception instanceof Prisma.PrismaClientKnownRequestError &&
+      exception.code.startsWith('P1')
+    ) {
+      return true;
+    }
+    if (exception instanceof Prisma.PrismaClientUnknownRequestError) {
+      return /AtlasError|empty database name|Server selection timeout|Authentication failed|ECONNREFUSED|Topology is closed/i.test(
+        exception.message,
+      );
+    }
+    return false;
   }
 }
