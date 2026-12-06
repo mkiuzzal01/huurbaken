@@ -1,8 +1,8 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { LeadStatus, OccupancyStatus, PropertyType } from '@prisma/client';
-import * as cookieParser from 'cookie-parser';
-import * as request from 'supertest';
+import cookieParser from 'cookie-parser';
+import request from 'supertest';
 import { AllExceptionsFilter } from '../src/common/filters/http-exception.filter';
 import { SecurityService } from '../src/common/services/security.service';
 import { PrismaService } from '../src/prisma/prisma.service';
