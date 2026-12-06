@@ -12,15 +12,23 @@
     },
     "backend": {
       "root": "backend/",
-      "framework": "express",
+      "framework": "nestjs",
       "buildCommand": "npm run vercel-build",
-      "entrypoint": "api/index.ts"
+      "entrypoint": "dist/main.js"
     }
   },
   "rewrites": [
     {
-      "source": "/admin(/|$)(.*)",
+      "source": "/admin/assets/(.*)",
       "destination": { "service": "admin" }
+    },
+    {
+      "source": "/admin/favicon.svg",
+      "destination": { "service": "admin" }
+    },
+    {
+      "source": "/admin(/|$)(.*)",
+      "destination": { "service": "admin", "path": "/admin/index.html" }
     },
     {
       "source": "/api(/|$)(.*)",
