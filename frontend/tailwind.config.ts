@@ -1,10 +1,7 @@
 import type { Config } from 'tailwindcss';
-import tailwindcssAnimate from 'tailwindcss-animate';
 
 const config: Config = {
-  darkMode: ['class'],
   content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
@@ -22,44 +19,27 @@ const config: Config = {
           gold: '#B69A68',
           border: '#E8E7E1',
         },
-        background: '#F6F4EE',
-        foreground: '#292D2F',
-        primary: {
-          DEFAULT: '#193747',
-          foreground: '#FFFFFF',
-        },
-        secondary: {
-          DEFAULT: '#456B58',
-          foreground: '#FFFFFF',
-        },
-        muted: {
-          DEFAULT: '#ECE9E0',
-          foreground: '#5A6065',
-        },
-        accent: {
-          DEFAULT: '#B69A68',
-          foreground: '#193747',
-        },
-        card: {
-          DEFAULT: '#FFFFFF',
-          foreground: '#292D2F',
-        },
-        border: '#E8E7E1',
-        input: '#E8E7E1',
-        ring: '#193747',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         heading: ['var(--font-dm-sans)', 'system-ui', 'sans-serif'],
       },
-      borderRadius: {
-        lg: '0.5rem',
-        md: '0.375rem',
-        sm: '0.25rem',
+      keyframes: {
+        'accordion-down': {
+          from: { height: '0' },
+          to: { height: 'var(--radix-accordion-content-height)' },
+        },
+        'accordion-up': {
+          from: { height: 'var(--radix-accordion-content-height)' },
+          to: { height: '0' },
+        },
+      },
+      animation: {
+        'accordion-down': 'accordion-down 0.2s ease-out',
+        'accordion-up': 'accordion-up 0.2s ease-out',
       },
     },
   },
-  plugins: [tailwindcssAnimate],
 };
 
 export default config;

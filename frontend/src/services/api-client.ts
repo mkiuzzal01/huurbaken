@@ -35,7 +35,7 @@ export async function apiRequest<TResponse>(
       ? rawMessage.join(', ')
       : typeof rawMessage === 'string'
         ? rawMessage
-        : 'Request failed. Please try again.';
+        : '';
     throw new ApiError(message, response.status, rawMessage as string | string[]);
   }
 

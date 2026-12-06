@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { ErrorMessage } from '@/components/common/ErrorMessage';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
+import { PageHeader } from '@/components/common/PageHeader';
+import { PageLoader } from '@/components/common/PageLoader';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/hooks/useAuth';
-import { ApiError } from '@/services/api-client';
+import { getErrorMessage } from '@/lib/errors';
 import {
   changeAdminPassword,
   fetchAdminProfile,
@@ -42,8 +44,22 @@ const passwordSchema = z
 type ProfileValues = z.infer<typeof profileSchema>;
 type PasswordValues = z.infer<typeof passwordSchema>;
 
+function FormFeedback({ error, notice }: { error: string; notice: string }) {
+  return (
+    <>
+      {error ? <ErrorMessage message={error} /> : null}
+      {notice ? (
+        <div className="rounded-md border border-brand-green/30 bg-brand-green/10 px-4 py-3 text-sm text-brand-green-dark">
+          {notice}
+        </div>
+      ) : null}
+    </>
+  );
+}
+
 export function SettingsPage() {
   const { setAdminUser } = useAuth();
+  const queryClient = useQueryClient();
   const [profileNotice, setProfileNotice] = useState('');
   const [profileError, setProfileError] = useState('');
   const [passwordNotice, setPasswordNotice] = useState('');
@@ -73,15 +89,14 @@ export function SettingsPage() {
   const profileMutation = useMutation({
     mutationFn: (values: ProfileValues) => updateAdminProfile(values),
     onSuccess: (updated) => {
+      queryClient.setQueryData(['admin-profile'], updated);
       setAdminUser(updated);
       setProfileError('');
       setProfileNotice('Profile updated successfully.');
     },
     onError: (err) => {
       setProfileNotice('');
-      setProfileError(
-        err instanceof ApiError ? err.message : 'Unable to update profile.',
-      );
+      setProfileError(getErrorMessage(err, 'Unable to update profile.'));
     },
   });
 
@@ -98,30 +113,20 @@ export function SettingsPage() {
     },
     onError: (err) => {
       setPasswordNotice('');
-      setPasswordError(
-        err instanceof ApiError ? err.message : 'Unable to update password.',
-      );
+      setPasswordError(getErrorMessage(err, 'Unable to update password.'));
     },
   });
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-24">
-        <LoadingSpinner label="Loading settings..." />
-      </div>
-    );
+    return <PageLoader label="Loading settings..." />;
   }
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-heading text-2xl font-semibold text-brand-navy sm:text-3xl">
-          Admin Settings
-        </h1>
-        <p className="mt-1 text-sm text-brand-charcoal/75">
-          Manage your administrator account details and password security.
-        </p>
-      </div>
+      <PageHeader
+        title="Admin Settings"
+        description="Manage your administrator account details and password security."
+      />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
@@ -137,12 +142,7 @@ export function SettingsPage() {
               })}
               className="space-y-4"
             >
-              {profileError ? <ErrorMessage message={profileError} /> : null}
-              {profileNotice ? (
-                <div className="rounded-md border border-brand-green/30 bg-brand-green/10 px-4 py-3 text-sm text-brand-green-dark">
-                  {profileNotice}
-                </div>
-              ) : null}
+              <FormFeedback error={profileError} notice={profileNotice} />
 
               <div className="space-y-1.5">
                 <Label htmlFor="settings-name">Full Name</Label>
@@ -192,12 +192,7 @@ export function SettingsPage() {
               })}
               className="space-y-4"
             >
-              {passwordError ? <ErrorMessage message={passwordError} /> : null}
-              {passwordNotice ? (
-                <div className="rounded-md border border-brand-green/30 bg-brand-green/10 px-4 py-3 text-sm text-brand-green-dark">
-                  {passwordNotice}
-                </div>
-              ) : null}
+              <FormFeedback error={passwordError} notice={passwordNotice} />
 
               <div className="space-y-1.5">
                 <Label htmlFor="current-password">Current Password</Label>

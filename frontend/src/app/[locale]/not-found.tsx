@@ -14,10 +14,10 @@ export default function NotFoundPage() {
             404
           </p>
           <h1 className="mt-3 font-heading text-3xl font-semibold text-brand-navy">
-            {t('brandName')}
+            {t('notFoundTitle')}
           </h1>
           <p className="mt-3 text-sm text-brand-charcoal/80">
-            {t('demoNotice')}
+            {t('notFoundDescription')}
           </p>
           <div className="mt-6">
             <Button asChild>

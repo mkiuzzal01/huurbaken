@@ -8,6 +8,7 @@ import {
   YAxis,
 } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CHART_TOOLTIP_STYLE } from '@/lib/status';
 import { DashboardOverview } from '@/types/admin';
 
 interface MonthlyInquiriesChartProps {
@@ -39,12 +40,7 @@ export function MonthlyInquiriesChart({ data }: MonthlyInquiriesChartProps) {
               />
               <Tooltip
                 cursor={{ fill: '#F6F4EE' }}
-                contentStyle={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #E8E7E1',
-                  borderRadius: '6px',
-                  fontSize: '12px',
-                }}
+                contentStyle={CHART_TOOLTIP_STYLE}
               />
               <Bar dataKey="count" name="Inquiries" fill="#193747" radius={[4, 4, 0, 0]} />
             </BarChart>

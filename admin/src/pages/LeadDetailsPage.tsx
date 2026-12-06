@@ -2,24 +2,26 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Mail, Pencil, Phone, Trash2 } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { ErrorMessage } from '@/components/common/ErrorMessage';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
+import { PageLoader } from '@/components/common/PageLoader';
 import { StatusBadge } from '@/components/common/StatusBadge';
+import { DeleteLeadDialog } from '@/components/leads/DeleteLeadDialog';
 import { LeadEditModal } from '@/components/leads/LeadEditModal';
 import { LeadNotesPanel } from '@/components/leads/LeadNotesPanel';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select } from '@/components/ui/select';
+import { getErrorMessage, invalidateLeadQueries } from '@/lib/errors';
 import {
   formatCurrencyEur,
   formatDateTime,
+  getLabelOptions,
   LEAD_STATUS_LABELS,
   OCCUPANCY_STATUS_LABELS,
   PROPERTY_TYPE_LABELS,
 } from '@/lib/formatters';
 import {
-  deleteLead,
   fetchLeadDetail,
   updateLeadStatus,
 } from '@/services/leads.service';
@@ -31,6 +33,7 @@ export function LeadDetailsPage() {
   const queryClient = useQueryClient();
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [statusError, setStatusError] = useState('');
 
   const { data: lead, isLoading, isError, error } = useQuery({
     queryKey: ['lead', id],
@@ -41,40 +44,23 @@ export function LeadDetailsPage() {
   const statusMutation = useMutation({
     mutationFn: (nextStatus: LeadStatus) => updateLeadStatus(id!, nextStatus),
     onSuccess: async () => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['lead', id] }),
-        queryClient.invalidateQueries({ queryKey: ['leads'] }),
-        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
-      ]);
+      setStatusError('');
+      await invalidateLeadQueries(queryClient, id);
     },
-  });
-
-  const deleteMutation = useMutation({
-    mutationFn: () => deleteLead(id!),
-    onSuccess: async () => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['leads'] }),
-        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
-      ]);
-      navigate('/leads', { replace: true });
+    onError: (err) => {
+      setStatusError(getErrorMessage(err, 'Unable to update lead status.'));
     },
   });
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-24">
-        <LoadingSpinner label="Loading lead details..." />
-      </div>
-    );
+    return <PageLoader label="Loading lead details..." />;
   }
 
   if (isError || !lead) {
     return (
       <div className="space-y-4">
         <ErrorMessage
-          message={
-            error instanceof Error ? error.message : 'Could not load lead details.'
-          }
+          message={getErrorMessage(error, 'Could not load lead details.')}
         />
         <Button asChild variant="outline">
           <Link to="/leads">
@@ -233,15 +219,19 @@ export function LeadDetailsPage() {
               <CardTitle>Pipeline Status</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
+              {statusError ? <ErrorMessage message={statusError} /> : null}
               <Select
                 aria-label="Lead pipeline status"
                 value={lead.status}
                 disabled={statusMutation.isPending}
-                onChange={(e) => statusMutation.mutate(e.target.value as LeadStatus)}
+                onChange={(e) => {
+                  setStatusError('');
+                  statusMutation.mutate(e.target.value as LeadStatus);
+                }}
               >
-                {(Object.keys(LEAD_STATUS_LABELS) as LeadStatus[]).map((key) => (
-                  <option key={key} value={key}>
-                    {LEAD_STATUS_LABELS[key]}
+                {getLabelOptions(LEAD_STATUS_LABELS).map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
                   </option>
                 ))}
               </Select>
@@ -281,14 +271,10 @@ export function LeadDetailsPage() {
 
       <LeadEditModal lead={lead} open={editOpen} onOpenChange={setEditOpen} />
 
-      <ConfirmDialog
-        open={deleteOpen}
-        onOpenChange={setDeleteOpen}
-        title="Delete Property Lead"
-        description={`Are you sure you want to delete ${lead.fullName}'s inquiry? This action cannot be undone.`}
-        confirmLabel="Delete Lead"
-        isLoading={deleteMutation.isPending}
-        onConfirm={() => deleteMutation.mutate()}
+      <DeleteLeadDialog
+        lead={deleteOpen ? lead : null}
+        onClose={() => setDeleteOpen(false)}
+        onDeleted={() => navigate('/leads', { replace: true })}
       />
     </div>
   );

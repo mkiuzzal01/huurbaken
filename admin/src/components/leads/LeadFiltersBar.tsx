@@ -3,7 +3,11 @@ import { SearchInput } from '@/components/common/SearchInput';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
-import { LEAD_STATUS_LABELS, PROPERTY_TYPE_LABELS } from '@/lib/formatters';
+import {
+  getLabelOptions,
+  LEAD_STATUS_LABELS,
+  PROPERTY_TYPE_LABELS,
+} from '@/lib/formatters';
 import { LeadStatus, PropertyType } from '@/types/admin';
 
 interface LeadFiltersBarProps {
@@ -51,9 +55,9 @@ export function LeadFiltersBar({
         onChange={(e) => onStatusChange(e.target.value as LeadStatus | '')}
       >
         <option value="">All statuses</option>
-        {(Object.keys(LEAD_STATUS_LABELS) as LeadStatus[]).map((key) => (
-          <option key={key} value={key}>
-            {LEAD_STATUS_LABELS[key]}
+        {getLabelOptions(LEAD_STATUS_LABELS).map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
           </option>
         ))}
       </Select>
@@ -64,9 +68,9 @@ export function LeadFiltersBar({
         onChange={(e) => onPropertyTypeChange(e.target.value as PropertyType | '')}
       >
         <option value="">All property types</option>
-        {(Object.keys(PROPERTY_TYPE_LABELS) as PropertyType[]).map((key) => (
-          <option key={key} value={key}>
-            {PROPERTY_TYPE_LABELS[key]}
+        {getLabelOptions(PROPERTY_TYPE_LABELS).map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
           </option>
         ))}
       </Select>

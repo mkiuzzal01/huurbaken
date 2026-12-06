@@ -1,11 +1,9 @@
-'use client';
-
 import * as React from 'react';
 import { ChevronDown } from 'lucide-react';
-import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
+import { FormFieldWrapper } from './FormFieldWrapper';
 
-export interface SelectOption {
+interface SelectOption {
   value: string;
   label: string;
 }
@@ -24,21 +22,16 @@ export const FormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
     ref,
   ) => {
     const selectId = `field-${name}`;
-    const errorId = `${selectId}-error`;
 
     return (
-      <div className="space-y-1.5">
-        <Label htmlFor={selectId}>
-          {label}
-          {required ? <span className="ml-1 text-red-700" aria-hidden="true">*</span> : null}
-        </Label>
+      <FormFieldWrapper id={selectId} label={label} required={required} error={error}>
         <div className="relative">
           <select
             id={selectId}
             name={name}
             ref={ref}
             aria-invalid={Boolean(error)}
-            aria-describedby={error ? errorId : undefined}
+            aria-describedby={error ? `${selectId}-error` : undefined}
             className={cn(
               'flex h-11 w-full appearance-none rounded-md border border-brand-border bg-white px-3.5 py-2 pr-9 text-sm text-brand-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:border-brand-navy disabled:cursor-not-allowed disabled:opacity-50',
               error && 'border-red-500 focus-visible:ring-red-600',
@@ -62,12 +55,7 @@ export const FormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
             aria-hidden="true"
           />
         </div>
-        {error ? (
-          <p id={errorId} role="alert" className="text-xs font-medium text-red-700">
-            {error}
-          </p>
-        ) : null}
-      </div>
+      </FormFieldWrapper>
     );
   },
 );

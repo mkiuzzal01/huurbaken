@@ -2,13 +2,13 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { ErrorMessage } from '@/components/common/ErrorMessage';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { FormInput } from '@/components/forms/FormInput';
+import { FormSuccessCard } from '@/components/forms/FormSuccessCard';
 import { FormTextarea } from '@/components/forms/FormTextarea';
 import { Button } from '@/components/ui/button';
 import { ApiError } from '@/services/api-client';
@@ -59,20 +59,15 @@ export function ContactForm() {
     setSubmitError('');
 
     try {
-      await submitContactMessage({
-        name: values.name.trim(),
-        email: values.email.trim(),
-        subject: values.subject.trim(),
-        message: values.message.trim(),
-      });
+      await submitContactMessage(values);
       setSubmitted(true);
       reset();
     } catch (error) {
-      if (error instanceof ApiError) {
-        setSubmitError(error.message);
-      } else {
-        setSubmitError(t('errorGeneric'));
-      }
+      setSubmitError(
+        error instanceof ApiError && error.message
+          ? error.message
+          : t('errorGeneric'),
+      );
     } finally {
       inFlightRef.current = false;
     }
@@ -80,29 +75,12 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div
-        role="status"
-        className="rounded-lg border border-brand-green/30 bg-white p-8 text-center"
-      >
-        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-brand-green/10 text-brand-green">
-          <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <h3 className="mt-4 font-heading text-xl font-semibold text-brand-navy">
-          {t('successTitle')}
-        </h3>
-        <p className="mx-auto mt-2 max-w-md text-sm text-brand-charcoal/85">
-          {t('successDescription')}
-        </p>
-        <div className="mt-5">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => setSubmitted(false)}
-          >
-            {t('sendAnother')}
-          </Button>
-        </div>
-      </div>
+      <FormSuccessCard
+        title={t('successTitle')}
+        description={t('successDescription')}
+        resetLabel={t('sendAnother')}
+        onReset={() => setSubmitted(false)}
+      />
     );
   }
 

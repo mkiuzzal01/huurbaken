@@ -11,11 +11,10 @@
   },
   "common": {
     "brandName": "Huurbaken",
-    "skipToContent": "Ga naar inhoud",
     "demoNotice": "Fictieve demonstratiewebsite — gegevens zijn uitsluitend bedoeld als voorbeeld.",
-    "requiredField": "Verplicht veld",
-    "learnMore": "Meer informatie",
-    "backToHome": "Terug naar de startpagina"
+    "backToHome": "Terug naar de startpagina",
+    "notFoundTitle": "Pagina niet gevonden",
+    "notFoundDescription": "De opgevraagde pagina kon niet worden gevonden of is mogelijk verplaatst."
   },
   "nav": {
     "home": "Home",

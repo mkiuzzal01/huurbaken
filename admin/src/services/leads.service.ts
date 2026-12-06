@@ -41,7 +41,7 @@ export async function updateLeadStatus(
   });
 }
 
-export interface UpdateLeadPayload {
+interface UpdateLeadPayload {
   fullName?: string;
   email?: string;
   phone?: string;

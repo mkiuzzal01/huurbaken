@@ -11,11 +11,10 @@
   },
   "common": {
     "brandName": "Huurbaken",
-    "skipToContent": "Skip to content",
     "demoNotice": "Fictional demonstration website — all company details are for demonstration purposes only.",
-    "requiredField": "Required field",
-    "learnMore": "Learn more",
-    "backToHome": "Return to homepage"
+    "backToHome": "Return to homepage",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "The page you are looking for could not be found or may have been moved."
   },
   "nav": {
     "home": "Home",

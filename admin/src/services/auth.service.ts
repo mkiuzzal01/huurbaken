@@ -1,4 +1,4 @@
-import { AdminUser, AuthSessionResponse } from '@/types/admin';
+import { AuthSessionResponse } from '@/types/admin';
 import { apiRequest } from './api-client';
 
 export async function loginAdmin(credentials: {
@@ -26,8 +26,4 @@ export async function logoutAdmin(): Promise<void> {
     body: JSON.stringify({}),
     skipAuthRefresh: true,
   });
-}
-
-export async function fetchCurrentAdmin(): Promise<AdminUser> {
-  return apiRequest<AdminUser>('/auth/me');
 }

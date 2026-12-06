@@ -2,6 +2,7 @@ import {
   ReactNode,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
@@ -12,8 +13,19 @@ import {
   logoutAdmin,
   refreshAdminSession,
 } from '@/services/auth.service';
-import { AdminUser } from '@/types/admin';
+import { AdminUser, AuthSessionResponse } from '@/types/admin';
 import { AuthContext } from './auth-context';
+
+let pendingInitialRefresh: Promise<AuthSessionResponse> | null = null;
+
+function restoreSessionOnce(): Promise<AuthSessionResponse> {
+  if (!pendingInitialRefresh) {
+    pendingInitialRefresh = refreshAdminSession().finally(() => {
+      pendingInitialRefresh = null;
+    });
+  }
+  return pendingInitialRefresh;
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [admin, setAdmin] = useState<AdminUser | null>(null);
@@ -60,7 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let active = true;
     const restoreSession = async () => {
       try {
-        const session = await refreshAdminSession();
+        const session = await restoreSessionOnce();
         if (active) {
           accessTokenRef.current = session.accessToken;
           setAdmin(session.admin);
@@ -109,19 +121,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSessionNotice('');
   }, []);
 
+  const contextValue = useMemo(
+    () => ({
+      admin,
+      isAuthenticated: Boolean(admin),
+      isInitializing,
+      sessionNotice,
+      clearSessionNotice,
+      login,
+      logout,
+      setAdminUser,
+    }),
+    [
+      admin,
+      isInitializing,
+      sessionNotice,
+      clearSessionNotice,
+      login,
+      logout,
+      setAdminUser,
+    ],
+  );
+
   return (
-    <AuthContext.Provider
-      value={{
-        admin,
-        isAuthenticated: Boolean(admin),
-        isInitializing,
-        sessionNotice,
-        clearSessionNotice,
-        login,
-        logout,
-        setAdminUser,
-      }}
-    >
+    <AuthContext.Provider value={contextValue}>
       {children}
     </AuthContext.Provider>
   );

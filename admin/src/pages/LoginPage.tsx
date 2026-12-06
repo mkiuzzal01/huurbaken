@@ -6,11 +6,12 @@ import { z } from 'zod';
 import { BrandLogo } from '@/components/common/BrandLogo';
 import { ErrorMessage } from '@/components/common/ErrorMessage';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
+import { PageLoader } from '@/components/common/PageLoader';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/hooks/useAuth';
-import { ApiError } from '@/services/api-client';
+import { getErrorMessage } from '@/lib/errors';
 
 const loginSchema = z.object({
   email: z.string().trim().email('Please enter a valid email address.'),
@@ -26,9 +27,14 @@ export function LoginPage() {
   const location = useLocation();
   const [errorMessage, setErrorMessage] = useState('');
 
-  const from =
-    (location.state as { from?: { pathname?: string } } | null)?.from?.pathname ??
-    '/';
+  const origin = (
+    location.state as
+      | { from?: { pathname?: string; search?: string; hash?: string } }
+      | null
+  )?.from;
+  const from = origin
+    ? `${origin.pathname ?? '/'}${origin.search ?? ''}${origin.hash ?? ''}`
+    : '/';
 
   const {
     register,
@@ -40,11 +46,7 @@ export function LoginPage() {
   });
 
   if (isInitializing) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-brand-ivory">
-        <LoadingSpinner label="Verifying session..." />
-      </div>
-    );
+    return <PageLoader fullScreen label="Verifying session..." />;
   }
 
   if (isAuthenticated) {
@@ -59,9 +61,7 @@ export function LoginPage() {
       navigate(from, { replace: true });
     } catch (error) {
       setErrorMessage(
-        error instanceof ApiError
-          ? error.message
-          : 'Unable to sign in. Please try again.',
+        getErrorMessage(error, 'Unable to sign in. Please try again.'),
       );
     }
   };

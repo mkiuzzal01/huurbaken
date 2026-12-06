@@ -23,6 +23,34 @@ export function Header() {
   const t = useTranslations('nav');
   const pathname = usePathname();
 
+  const renderNavLinks = (mobile: boolean) =>
+    NAV_ITEMS.map((item) => {
+      const isActive =
+        item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+
+      return (
+        <Link
+          key={item.key}
+          href={item.href}
+          onClick={mobile ? () => setMobileMenuOpen(false) : undefined}
+          className={cn(
+            mobile
+              ? 'rounded-md px-3 py-2.5 text-base font-medium transition-colors'
+              : 'text-sm font-medium transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy',
+            mobile
+              ? isActive
+                ? 'bg-brand-ivory text-brand-navy'
+                : 'text-brand-charcoal/85 hover:bg-brand-ivory/60 hover:text-brand-navy'
+              : isActive
+                ? 'text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-8'
+                : 'text-brand-charcoal/80',
+          )}
+        >
+          {t(item.key)}
+        </Link>
+      );
+    });
+
   return (
     <header className="sticky top-0 z-40 border-b border-brand-border bg-white/95 backdrop-blur-sm">
       <Container>
@@ -39,27 +67,7 @@ export function Header() {
             aria-label="Primary navigation"
             className="hidden items-center gap-7 lg:flex"
           >
-            {NAV_ITEMS.map((item) => {
-              const isActive =
-                item.href === '/'
-                  ? pathname === '/'
-                  : pathname.startsWith(item.href);
-
-              return (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  className={cn(
-                    'text-sm font-medium transition-colors hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy',
-                    isActive
-                      ? 'text-brand-navy underline decoration-brand-gold decoration-2 underline-offset-8'
-                      : 'text-brand-charcoal/80',
-                  )}
-                >
-                  {t(item.key)}
-                </Link>
-              );
-            })}
+            {renderNavLinks(false)}
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
@@ -95,28 +103,7 @@ export function Header() {
             className="border-t border-brand-border py-4 lg:hidden"
           >
             <div className="flex flex-col space-y-2">
-              {NAV_ITEMS.map((item) => {
-                const isActive =
-                  item.href === '/'
-                    ? pathname === '/'
-                    : pathname.startsWith(item.href);
-
-                return (
-                  <Link
-                    key={item.key}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={cn(
-                      'rounded-md px-3 py-2.5 text-base font-medium transition-colors',
-                      isActive
-                        ? 'bg-brand-ivory text-brand-navy'
-                        : 'text-brand-charcoal/85 hover:bg-brand-ivory/60 hover:text-brand-navy',
-                    )}
-                  >
-                    {t(item.key)}
-                  </Link>
-                );
-              })}
+              {renderNavLinks(true)}
               <div className="pt-2">
                 <Button asChild className="w-full">
                   <Link

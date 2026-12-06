@@ -1,9 +1,8 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { INestApplication } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { LeadStatus, OccupancyStatus, PropertyType } from '@prisma/client';
-import cookieParser from 'cookie-parser';
 import request from 'supertest';
-import { AllExceptionsFilter } from '../src/common/filters/http-exception.filter';
+import { configureApp } from '../src/app.setup';
 import { SecurityService } from '../src/common/services/security.service';
 import { PrismaService } from '../src/prisma/prisma.service';
 
@@ -236,17 +235,7 @@ describe('Huurbaken API (e2e)', () => {
       .compile();
 
     app = moduleFixture.createNestApplication();
-    app.setGlobalPrefix('api');
-    app.use(cookieParser());
-    app.useGlobalPipes(
-      new ValidationPipe({
-        whitelist: true,
-        forbidNonWhitelisted: true,
-        transform: true,
-        transformOptions: { enableImplicitConversion: true },
-      }),
-    );
-    app.useGlobalFilters(new AllExceptionsFilter());
+    configureApp(app);
     await app.init();
   });
 
@@ -258,6 +247,18 @@ describe('Huurbaken API (e2e)', () => {
     const res = await request(app.getHttpServer()).get('/api').expect(200);
     expect(res.body.status).toBe('running');
     expect(res.body.health).toBe('/api/health');
+  });
+
+  it('GET /api/docs and self-hosted Swagger assets return 200', async () => {
+    await request(app.getHttpServer()).get('/api/docs').expect(200);
+    await request(app.getHttpServer()).get('/api/docs/swagger-ui.css').expect(200);
+    await request(app.getHttpServer()).get('/api/docs/swagger-ui-bundle.js').expect(200);
+    await request(app.getHttpServer())
+      .get('/api/docs/swagger-ui-standalone-preset.js')
+      .expect(200);
+    await request(app.getHttpServer()).get('/api/docs/swagger-ui-init.js').expect(200);
+    const jsonRes = await request(app.getHttpServer()).get('/api/docs-json').expect(200);
+    expect(jsonRes.body.openapi).toBe('3.0.0');
   });
 
   it('GET /api/health returns connected status', async () => {
